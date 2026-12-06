@@ -1,0 +1,911 @@
+<!-- # HTML-ГЛАВА 1 | МОБИЛЬНЫЙ КАРКАС ВИТРИНЫ v4.5, ШРИФТЫ 16PX, ПЕРЕКЛЮЧАТЕЛЬ ⊞ 2 / ▭ 1, КНОПКА «НА ВЕСЬ ЭКРАН» И ЗАГРУЗКА КАТАЛОГА -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>Piața Centrală — Витрина наличия</title>
+<style>
+  #ost-vitrina-app, #ost-vitrina-app * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 0; background: #f4f6f9; color: #1e293b; }
+  #ost-vitrina-app { max-width: 1240px; margin: 0 auto; padding: 10px; }
+  .ost-top { position: sticky; top: 0; z-index: 50; background: #ffffff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.07); margin-bottom: 12px; border: 1px solid #e2e8f0; }
+  .ost-bar1 { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .ost-brand { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 16px; color: #1f4e78; min-width: 0; }
+  .ost-badge { background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+  .ost-tools { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .ost-lang-btn, .ost-icon-btn, .ost-view-btn, .ost-full-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-weight: 700; font-size: 12px; padding: 6px 9px; border-radius: 8px; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; touch-action: manipulation; line-height: 1.1; }
+  .ost-lang-btn.active, .ost-view-btn.active { background: #1f4e78; color: #fff; border-color: #1f4e78; }
+  .ost-full-btn { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+  .ost-bar2 { display: grid; grid-template-columns: 1fr 190px; gap: 8px; margin-bottom: 8px; }
+  .ost-inp, .ost-sel { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; background: #fff; color: #0f172a; outline: none; }
+  .ost-inp:focus, .ost-sel:focus { border-color: #1f4e78; box-shadow: 0 0 0 2px rgba(31,78,120,0.14); }
+  .ost-pills, .ost-sizes { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+  .ost-pills::-webkit-scrollbar, .ost-sizes::-webkit-scrollbar { display: none; }
+  .ost-pill { flex: 0 0 auto; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 99px; cursor: pointer; touch-action: manipulation; }
+  .ost-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .ost-sz-lbl { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #475569; margin-right: 2px; }
+  .ost-sz-chip { flex: 0 0 auto; min-width: 38px; height: 34px; padding: 0 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-size: 13px; font-weight: 700; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 2px; touch-action: manipulation; }
+  .ost-sz-chip.last1 { border-color: #fb923c; background: #fff7ed; }
+  .ost-sz-chip.active { background: #f59e0b; color: #000; border-color: #d97706; box-shadow: 0 1px 4px rgba(245,158,11,0.4); }
+  .ost-reset-bar { display: none; align-items: center; justify-content: space-between; gap: 8px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 6px 10px; margin-top: 6px; font-size: 12px; color: #92400e; }
+  .ost-reset-bar button { border: none; background: #f59e0b; color: #000; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  .ost-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .ost-grid.cols-1 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 980px) { .ost-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ost-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.15s; min-width: 0; }
+  .ost-card:hover { box-shadow: 0 6px 18px rgba(15,23,42,0.09); }
+  .ost-img-wrap { position: relative; width: 100%; padding-top: 100%; background: #f8fafc; overflow: hidden; cursor: pointer; }
+  .ost-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ost-no-photo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; font-size: 12px; font-weight: 600; text-align: center; padding: 10px; background: linear-gradient(145deg,#f8fafc,#e2e8f0); }
+  .ost-sale-tag { position: absolute; top: 7px; left: 7px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 6px; border-radius: 6px; }
+  .ost-share-btn { position: absolute; top: 7px; right: 7px; width: 30px; height: 30px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); color: #1e293b; font-size: 13px; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; }
+  .ost-body { padding: 10px; display: flex; flex-direction: column; flex: 1; gap: 6px; min-width: 0; }
+  .ost-title { font-size: 13.5px; font-weight: 700; line-height: 1.3; color: #0f172a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; word-break: break-word; }
+  .ost-desc { font-size: 11.5px; color: #64748b; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ost-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+  .ost-price { font-size: 17px; font-weight: 800; color: #1f4e78; }
+  .ost-old-price { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
+  .ost-card-sizes { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ost-mini-sz { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 5px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; cursor: pointer; display: inline-flex; align-items: center; gap: 1px; }
+  .ost-mini-sz.last1 { background: #fff7ed; border-color: #fb923c; color: #9a3412; }
+  .ost-mini-sz.hi { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+  .ost-fire { font-size: 10px; line-height: 1; }
+  .ost-ord-btn { width: 100%; border: none; background: #1f4e78; color: #fff; font-weight: 700; font-size: 13px; padding: 9px 8px; border-radius: 8px; cursor: pointer; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; touch-action: manipulation; }
+  .ost-ord-btn:hover { background: #163a5c; }
+  .ost-empty { grid-column: 1 / -1; background: #fff; border-radius: 12px; padding: 28px 14px; text-align: center; color: #475569; border: 1px dashed #cbd5e1; }
+  .ost-modal-bg { position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,0.62); display: none; align-items: flex-start; justify-content: center; padding: 14px 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .ost-modal { background: #fff; width: 100%; max-width: 440px; border-radius: 14px; padding: 15px; position: relative; margin: auto 0; box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
+  .ost-m-close { position: absolute; top: 10px; right: 10px; border: none; background: #f1f5f9; width: 32px; height: 32px; border-radius: 50%; font-size: 19px; cursor: pointer; }
+  .ost-m-grid { display: grid; gap: 8px; margin-top: 10px; }
+  .ost-msg-links { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 10px; }
+  .ost-m-lnk { display: block; text-align: center; text-decoration: none; color: #fff; font-weight: 700; font-size: 13.5px; padding: 10px; border-radius: 8px; }
+  .ost-viber { background: #7360f2; } .ost-wa { background: #16a34a; } .ost-tg { background: #0284c7; }
+  .ost-ok-box { display: none; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; padding: 10px; border-radius: 8px; font-size: 13px; margin-top: 8px; font-weight: 600; }
+  #ost-toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10000; background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; display: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25); max-width: 92vw; text-align: center; }
+  @media (max-width: 680px) {
+    #ost-vitrina-app { padding: 6px; }
+    .ost-top { position: static; padding: 9px; margin-bottom: 8px; border-radius: 10px; }
+    .ost-brand { font-size: 14.5px; }
+    .ost-bar2 { grid-template-columns: 1fr; gap: 6px; margin-bottom: 6px; }
+    .ost-inp, .ost-sel { padding: 8px 10px; font-size: 16px; }
+    .ost-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .ost-grid .ost-body { padding: 8px; gap: 5px; }
+    .ost-grid .ost-title { font-size: 12.5px; line-height: 1.26; min-height: 32px; }
+    .ost-grid .ost-desc { display: none; }
+    .ost-grid .ost-price { font-size: 15.5px; }
+    .ost-grid .ost-old-price { font-size: 11px; }
+    .ost-grid .ost-mini-sz { font-size: 10.5px; padding: 2px 5px; }
+    .ost-grid .ost-ord-btn { font-size: 12px; padding: 8px 5px; }
+    .ost-grid.cols-1 { grid-template-columns: 1fr; gap: 11px; }
+    .ost-grid.cols-1 .ost-body { padding: 11px; gap: 6px; }
+    .ost-grid.cols-1 .ost-title { font-size: 15px; min-height: 0; -webkit-line-clamp: 3; }
+    .ost-grid.cols-1 .ost-desc { display: -webkit-box; font-size: 13px; -webkit-line-clamp: 3; }
+    .ost-grid.cols-1 .ost-price { font-size: 18px; }
+    .ost-grid.cols-1 .ost-mini-sz { font-size: 12px; padding: 4px 8px; }
+    .ost-grid.cols-1 .ost-ord-btn { font-size: 14px; padding: 10px 8px; }
+  }
+  @media (max-width: 400px) { #ost-full-lbl { display: none; } }
+</style>
+</head>
+<body>
+<div id="ost-vitrina-app">
+  <div class="ost-top">
+    <div class="ost-bar1">
+      <div class="ost-brand">
+        <span id="ost-shop-title">🛍 Piața Centrală — Витрина</span>
+        <span class="ost-badge" id="ost-count-badge">...</span>
+      </div>
+      <div class="ost-tools">
+        <a class="ost-full-btn" id="ost-full-btn" href="https://069888666.github.io/shop-photos/" target="_blank" rel="noopener noreferrer" title="Открыть на весь экран">⛶ <span id="ost-full-lbl">На весь экран</span></a>
+        <button type="button" class="ost-view-btn" id="ost-view-btn" title="Переключить сетку (2 в ряд / 1 крупно)">⊞ 2</button>
+        <button type="button" class="ost-lang-btn active" id="ost-lang-ru">RU</button>
+        <button type="button" class="ost-lang-btn" id="ost-lang-ro">RO</button>
+        <button type="button" class="ost-icon-btn" id="ost-btn-refresh" title="Обновить">↻</button>
+      </div>
+    </div>
+    <div class="ost-bar2">
+      <input type="search" class="ost-inp" id="ost-search-input" placeholder="Поиск по названию, цвету или артикулу...">
+      <select class="ost-sel" id="ost-cat-select"></select>
+    </div>
+    <div class="ost-pills" id="ost-quick-pills"></div>
+    <div class="ost-sizes" style="margin-top:6px">
+      <span class="ost-sz-lbl" id="ost-size-label">Размер:</span>
+      <div class="ost-sizes" id="ost-size-chips"></div>
+    </div>
+    <div class="ost-reset-bar" id="ost-reset-bar">
+      <span id="ost-reset-txt"></span>
+      <button type="button" id="ost-reset-btn">Сбросить</button>
+    </div>
+  </div>
+
+  <div class="ost-grid" id="ost-grid"></div>
+
+  <div class="ost-modal-bg" id="ost-modal-backdrop">
+    <div class="ost-modal" id="ost-modal-card">
+      <button type="button" class="ost-m-close" id="ost-modal-close">×</button>
+      <div style="font-weight:800;font-size:15px;padding-right:32px" id="ost-modal-title"></div>
+      <div style="font-size:12px;color:#64748b;margin-top:2px" id="ost-modal-sku"></div>
+      <div style="font-size:18px;font-weight:800;color:#1f4e78;margin:6px 0" id="ost-modal-price"></div>
+      <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:4px" id="ost-modal-sz-lbl">Выберите размер:</div>
+      <div class="ost-card-sizes" id="ost-modal-sizes"></div>
+
+      <form id="ost-form" class="ost-m-grid">
+        <div style="display:grid;grid-template-columns:86px 1fr;gap:8px">
+          <input type="number" class="ost-inp" id="ost-inp-qty" min="1" max="20" value="1">
+          <input type="tel" class="ost-inp" id="ost-inp-phone" placeholder="Ваш телефон (069...)" required>
+        </div>
+        <input type="text" class="ost-inp" id="ost-inp-name" placeholder="Ваше имя (необязательно)">
+        <select class="ost-sel" id="ost-inp-deliv"></select>
+        <input type="text" class="ost-inp" id="ost-inp-note" placeholder="Комментарий к заказу">
+        <button type="submit" class="ost-ord-btn" id="ost-submit-btn" style="font-size:14px;padding:11px">✅ Забронировать размер</button>
+      </form>
+      <div class="ost-ok-box" id="ost-order-result"></div>
+      <div style="font-size:11.5px;color:#64748b;margin-top:10px;text-align:center" id="ost-direct-hint">Или напишите напрямую продавцу:</div>
+      <div class="ost-msg-links" id="ost-direct-box"></div>
+    </div>
+  </div>
+  <div id="ost-toast"></div>
+</div>
+
+<script>
+(async () => {
+  'use strict';
+  if (typeof window.__ostStopWidget === 'function') {
+    try { window.__ostStopWidget(); } catch (_e) {}
+  }
+
+  var DEFAULT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbx5aw2TDl_rQhzEshy8QUD2DuiQyCQ8gCQIQieSIff2WOxP8SbDnX08V9rVtfSNqdYj3Q/exec';
+  var DEFAULT_FULL_URL = 'https://069888666.github.io/shop-photos/';
+  var MEM_STORE = {};
+  var I18N = {
+    ru: {
+      shopTitle: '🛍 Piața Centrală — Витрина', modelsCnt: 'Моделей: ', searchPh: 'Поиск по названию, цвету или артикулу...',
+      allCats: 'Все категории', sizeLbl: 'Размер:', allSizes: 'Все', resetBtn: 'Сбросить', fullLbl: 'На весь экран',
+      pillAll: 'Все товары', pillMen: 'Мужские', pillWomen: 'Женские', pillWinter: 'Зима / Мех', pillSummer: 'Лето', pillSale: 'Акции %',
+      loading: 'Загружаем живые остатки со складов...', empty: 'По выбранным фильтрам ничего не найдено.',
+      noPhoto: 'Фото готовится\nВ наличии на точке', ordShort: '🛒 Выбрать размер', pickSz: 'Выберите размер (🔥 — осталась 1 пара):',
+      lastOne: 'Осталась 1 пара!', phPhone: 'Ваш телефон (068 / 069 / 079...)', phName: 'Ваше имя', phNote: 'Комментарий (по желанию)',
+      deliv1: 'Самовывоз (Центральный рынок)', deliv2: 'Доставка по Кишинёву', deliv3: 'Отправка по Молдове',
+      submitOrd: '✅ Забронировать размер (проверка на полке)', sending: 'Отправляем заявку...',
+      directHint: 'Или напишите сразу в мессенджер (модель и размер уже заполнены):',
+      ordSaved: 'Заявка №{id} принята! Мы проверим пару на полке. Можете сразу написать продавцу ниже:',
+      copied: 'Ссылка и описание скопированы!', artLbl: 'Артикул: ', inStockLbl: 'в наличии'
+    },
+    ro: {
+      shopTitle: '🛍 Piața Centrală — Stoc viu', modelsCnt: 'Modele: ', searchPh: 'Căutare după denumire, culoare sau cod...',
+      allCats: 'Toate categoriile', sizeLbl: 'Mărime:', allSizes: 'Toate', resetBtn: 'Resetează', fullLbl: 'Ecran complet',
+      pillAll: 'Toate', pillMen: 'Bărbați', pillWomen: 'Femei', pillWinter: 'Iarnă / Blană', pillSummer: 'Vară', pillSale: 'Reduceri %',
+      loading: 'Se încarcă stocul real din gherete...', empty: 'Nu s-au găsit modele după filtrele selectate.',
+      noPhoto: 'Foto în curând\nDisponibil în stoc', ordShort: '🛒 Alege mărimea', pickSz: 'Alegeți mărimea (🔥 — ultima pereche):',
+      lastOne: 'Ultima pereche!', phPhone: 'Telefonul dvs. (068 / 069 / 079...)', phName: 'Numele dvs.', phNote: 'Comentariu (opțional)',
+      deliv1: 'Ridicare personală (Piața Centrală)', deliv2: 'Livrare în Chișinău', deliv3: 'Livrare în Moldova',
+      submitOrd: '✅ Rezervă mărimea (verificare pe raft)', sending: 'Se trimite cererea...',
+      directHint: 'Sau scrieți direct vânzătorului (modelul și mărimea sunt completate):',
+      ordSaved: 'Cererea nr. {id} a fost înregistrată! Verificăm perechea pe raft:',
+      copied: 'Linkul și descrierea au fost copiate!', artLbl: 'Cod: ', inStockLbl: 'în stoc'
+    }
+  };
+
+  var STATE = {
+    execUrl: DEFAULT_EXEC_URL, siteUrl: '', fullscreenUrl: DEFAULT_FULL_URL,
+    currency: 'Lei', lang: 'ru', cols: '2',
+    models: [], filtered: [], buttons: {}, q: '', cat: '', tagFilter: '', size: '',
+    activeModel: null, activeSizeObj: null, lastTapY: 0, aborted: false
+  };
+  window.__ostStopWidget = function() { STATE.aborted = true; };
+
+  // === PUBLIC API ===
+
+  // Глава 1, функция №01 из 06 в этой главе | Уникальный номер: 101
+  async function bootShopWidget101() {
+    var savedLang = safeStorage104('GET', 'ost_lang');
+    if (savedLang === 'ro' || savedLang === 'ru') STATE.lang = savedLang;
+    var savedSz = safeStorage104('GET', 'ost_size');
+    if (savedSz) STATE.size = savedSz;
+    var savedCols = safeStorage104('GET', 'ost_cols');
+    if (savedCols === '1' || savedCols === '2') STATE.cols = savedCols;
+
+    try {
+      var sp = new URLSearchParams(window.location.search || window.location.hash.replace(/^#/, '?'));
+      if (sp.get('lang') === 'ro' || sp.get('lang') === 'ru') STATE.lang = sp.get('lang');
+      if (sp.get('sz')) STATE.size = sp.get('sz');
+      if (sp.get('m')) STATE.q = sp.get('m');
+      if (sp.get('cols') === '1' || sp.get('cols') === '2') STATE.cols = sp.get('cols');
+      if (window.self === window.top && String(window.location.hostname || '').indexOf('github.io') !== -1) {
+        document.getElementById('ost-full-btn').style.display = 'none';
+      }
+    } catch (_ignoreUrl) {}
+
+    var syncGridMode = function() {
+      var vBtn = document.getElementById('ost-view-btn'), gEl = document.getElementById('ost-grid');
+      gEl.className = 'ost-grid' + (STATE.cols === '1' ? ' cols-1' : '');
+      vBtn.className = 'ost-view-btn' + (STATE.cols === '1' ? ' active' : '');
+      vBtn.textContent = STATE.cols === '1' ? '▭ 1' : '⊞ 2';
+    };
+    syncGridMode();
+    document.getElementById('ost-view-btn').onclick = function() {
+      STATE.cols = (STATE.cols === '2') ? '1' : '2';
+      safeStorage104('SET', 'ost_cols', STATE.cols);
+      syncGridMode();
+    };
+
+    document.getElementById('ost-lang-ru').onclick = function() { applyLangUi106('ru'); };
+    document.getElementById('ost-lang-ro').onclick = function() { applyLangUi106('ro'); };
+    document.getElementById('ost-btn-refresh').onclick = function() { loadShopCatalog102(true); };
+    document.getElementById('ost-search-input').value = STATE.q;
+    document.getElementById('ost-search-input').oninput = function(e) {
+      STATE.q = String(e.target.value || '').trim();
+      applyFiltersAndRender103();
+    };
+    document.getElementById('ost-cat-select').onchange = function(e) {
+      STATE.cat = String(e.target.value || '');
+      applyFiltersAndRender103();
+    };
+    document.getElementById('ost-reset-btn').onclick = function() {
+      STATE.q = ''; STATE.cat = ''; STATE.tagFilter = ''; STATE.size = '';
+      safeStorage104('SET', 'ost_size', '');
+      document.getElementById('ost-search-input').value = '';
+      document.getElementById('ost-cat-select').value = '';
+      renderFilterControls105();
+      applyFiltersAndRender103();
+    };
+
+    var modalBg = document.getElementById('ost-modal-backdrop');
+    document.getElementById('ost-modal-close').onclick = function() { modalBg.style.display = 'none'; };
+    modalBg.onclick = function(ev) { if (ev.target === modalBg) modalBg.style.display = 'none'; };
+    document.getElementById('ost-form').onsubmit = function(ev) {
+      if (typeof submitShopOrder203 === 'function') submitShopOrder203(ev);
+    };
+
+    document.getElementById('ost-inp-phone').value = safeStorage104('GET', 'ost_cli_phone') || '';
+    document.getElementById('ost-inp-name').value = safeStorage104('GET', 'ost_cli_name') || '';
+
+    applyLangUi106(STATE.lang, true);
+    await loadShopCatalog102(false);
+  }
+  // Конец Глава 1, функция №01 из 06 в этой главе | Уникальный номер: 101C
+
+  // Глава 1, функция №02 из 06 в этой главе | Уникальный номер: 102
+  async function loadShopCatalog102(forceNetwork) {
+    var grid = document.getElementById('ost-grid');
+    var d = I18N[STATE.lang] || I18N.ru;
+    grid.innerHTML = '<div class="ost-empty">' + safeStorage104('ESC', d.loading) + '</div>';
+
+    var url = STATE.execUrl + '?action=shop_catalog' + (forceNetwork ? ('&_t=' + Date.now()) : '');
+    var payload = null;
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        var resp = await fetch(url, { method: 'GET', credentials: 'omit' });
+        var data = await resp.json();
+        if (data && data.ok && Array.isArray(data.models)) { payload = data; break; }
+      } catch (_netErr) {
+        if (attempt === 0) await new Promise(function(r) { setTimeout(r, 1200); });
+      }
+    }
+
+    if (!payload) {
+      var cachedRaw = safeStorage104('GET', 'ost_last_catalog_json');
+      if (cachedRaw) {
+        try { payload = JSON.parse(cachedRaw); } catch (_e2) {}
+      }
+    } else {
+      safeStorage104('SET', 'ost_last_catalog_json', JSON.stringify(payload));
+    }
+
+    if (!payload || STATE.aborted) {
+      grid.innerHTML = '<div class="ost-empty">Не удалось загрузить витрину. Проверьте интернет и нажмите ↻.</div>';
+      return;
+    }
+
+    STATE.currency = payload.currency || 'Lei';
+    if (payload.exec_url && payload.exec_url.indexOf('https://script.google.com/') === 0) STATE.execUrl = payload.exec_url;
+    STATE.siteUrl = payload.site_url || '';
+    if (payload.fullscreen_url && /^https?:\/\//i.test(payload.fullscreen_url)) STATE.fullscreenUrl = payload.fullscreen_url;
+    STATE.buttons = payload.buttons || {};
+    STATE.models = payload.models || [];
+
+    renderFilterControls105();
+    applyFiltersAndRender103();
+  }
+  // Конец Глава 1, функция №02 из 06 в этой главе | Уникальный номер: 102C
+
+  // Глава 1, функция №03 из 06 в этой главе | Уникальный номер: 103
+  function applyFiltersAndRender103() {
+    var qLow = STATE.q.toLowerCase();
+    var out = [];
+
+    for (var i = 0; i < STATE.models.length; i++) {
+      var m = STATE.models[i];
+      if (STATE.cat && m.category !== STATE.cat) continue;
+      if (STATE.tagFilter === 'MEN' && m.gender !== 'Мужские') continue;
+      if (STATE.tagFilter === 'WOMEN' && m.gender !== 'Женские') continue;
+      if (STATE.tagFilter === 'WINTER' && m.season !== 'Зима') continue;
+      if (STATE.tagFilter === 'SUMMER' && m.season !== 'Лето') continue;
+      if (STATE.tagFilter === 'SALE' && !(m.old_price_lei > m.price_lei)) continue;
+
+      if (STATE.size) {
+        var hasSz = false;
+        for (var s = 0; s < m.sizes.length; s++) {
+          if (String(m.sizes[s].size) === STATE.size && m.sizes[s].stock > 0) { hasSz = true; break; }
+        }
+        if (!hasSz) continue;
+      }
+
+      if (qLow) {
+        var hay = [m.parent_sku, m.name_ru, m.name_ro, m.color, m.category, m.tags, m.desc_ru, m.desc_ro].join(' ').toLowerCase();
+        if (hay.indexOf(qLow) === -1) continue;
+      }
+      out.push(m);
+    }
+
+    STATE.filtered = out;
+    var d = I18N[STATE.lang] || I18N.ru;
+    document.getElementById('ost-count-badge').textContent = d.modelsCnt + out.length;
+
+    var fBase = STATE.fullscreenUrl || DEFAULT_FULL_URL, qArr = ['lang=' + encodeURIComponent(STATE.lang)];
+    if (STATE.size) qArr.push('sz=' + encodeURIComponent(STATE.size));
+    if (STATE.q) qArr.push('m=' + encodeURIComponent(STATE.q));
+    document.getElementById('ost-full-btn').href = fBase + (fBase.indexOf('?') >= 0 ? '&' : '?') + qArr.join('&');
+
+    var hasActive = Boolean(STATE.q || STATE.cat || STATE.tagFilter || STATE.size);
+    var rBar = document.getElementById('ost-reset-bar');
+    rBar.style.display = hasActive ? 'flex' : 'none';
+    if (hasActive) {
+      var parts = [];
+      if (STATE.size) parts.push(d.sizeLbl + ' ' + STATE.size);
+      if (STATE.cat) parts.push(STATE.cat);
+      if (STATE.q) parts.push('«' + STATE.q + '»');
+      document.getElementById('ost-reset-txt').textContent = parts.join(' • ') + ' (' + out.length + ')';
+    }
+
+    if (typeof renderModelsGrid201 === 'function') renderModelsGrid201(out);
+  }
+  // Конец Глава 1, функция №03 из 06 в этой главе | Уникальный номер: 103C
+
+  // === PRIVATE CORE ===
+
+  // Глава 1, функция №04 из 06 в этой главе | Уникальный номер: 104
+  function safeStorage104(op, key, val) {
+    if (op === 'ESC') {
+      return String(key === null || key === undefined ? '' : key)
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;');
+    }
+    try {
+      if (op === 'GET') return window.localStorage.getItem(key) || MEM_STORE[key] || '';
+      if (op === 'SET') { MEM_STORE[key] = String(val || ''); window.localStorage.setItem(key, String(val || '')); return true; }
+    } catch (_sbErr) {
+      if (op === 'GET') return MEM_STORE[key] || '';
+      if (op === 'SET') { MEM_STORE[key] = String(val || ''); return true; }
+    }
+    return '';
+  }
+  // Конец Глава 1, функция №04 из 06 в этой главе | Уникальный номер: 104C
+
+  // Глава 1, функция №05 из 06 в этой главе | Уникальный номер: 105
+  function renderFilterControls105() {
+    var d = I18N[STATE.lang] || I18N.ru;
+    var catSet = {}, szSet = {}, baseSizes = ['36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46'];
+    for (var b = 0; b < baseSizes.length; b++) szSet[baseSizes[b]] = false;
+
+    for (var i = 0; i < STATE.models.length; i++) {
+      var m = STATE.models[i];
+      if (m.category) catSet[m.category] = true;
+      for (var s = 0; s < m.sizes.length; s++) {
+        var sz = String(m.sizes[s].size || '').trim();
+        if (sz && sz !== 'Универсальный' && m.sizes[s].stock > 0) szSet[sz] = true;
+      }
+    }
+
+    var catSel = document.getElementById('ost-cat-select');
+    var catKeys = Object.keys(catSet).sort(function(a, b) { return a.localeCompare(b, 'ru'); });
+    var catHtml = '<option value="">' + safeStorage104('ESC', d.allCats) + '</option>';
+    for (var c = 0; c < catKeys.length; c++) {
+      var ck = catKeys[c], selAttr = (STATE.cat === ck) ? ' selected' : '';
+      catHtml += '<option value="' + safeStorage104('ESC', ck) + '"' + selAttr + '>' + safeStorage104('ESC', ck) + '</option>';
+    }
+    catSel.innerHTML = catHtml;
+
+    var pillsDef = [
+      { id: '', lbl: d.pillAll }, { id: 'MEN', lbl: d.pillMen }, { id: 'WOMEN', lbl: d.pillWomen },
+      { id: 'WINTER', lbl: d.pillWinter }, { id: 'SUMMER', lbl: d.pillSummer }, { id: 'SALE', lbl: d.pillSale }
+    ];
+    var pWrap = document.getElementById('ost-quick-pills');
+    pWrap.innerHTML = '';
+    pillsDef.forEach(function(p) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ost-pill' + (STATE.tagFilter === p.id ? ' active' : '');
+      btn.textContent = p.lbl;
+      btn.onclick = function() { STATE.tagFilter = p.id; renderFilterControls105(); applyFiltersAndRender103(); };
+      pWrap.appendChild(btn);
+    });
+
+    var szWrap = document.getElementById('ost-size-chips');
+    szWrap.innerHTML = '';
+    var allSzKeys = Object.keys(szSet).filter(function(k) { return szSet[k] || baseSizes.indexOf(k) !== -1; });
+    allSzKeys.sort(function(a, b) { return (parseFloat(a) || 999) - (parseFloat(b) || 999); });
+
+    var makeChip = function(val, label) {
+      var ch = document.createElement('button');
+      ch.type = 'button';
+      ch.className = 'ost-sz-chip' + (STATE.size === val ? ' active' : '');
+      ch.textContent = label;
+      ch.onclick = function() {
+        STATE.size = (STATE.size === val) ? '' : val;
+        safeStorage104('SET', 'ost_size', STATE.size);
+        renderFilterControls105();
+        applyFiltersAndRender103();
+      };
+      szWrap.appendChild(ch);
+    };
+    makeChip('', d.allSizes);
+    for (var k = 0; k < allSzKeys.length; k++) makeChip(allSzKeys[k], allSzKeys[k]);
+  }
+  // Конец Глава 1, функция №05 из 06 в этой главе | Уникальный номер: 105C
+
+  // Глава 1, функция №06 из 06 в этой главе | Уникальный номер: 106
+  function applyLangUi106(nextLang, skipRender) {
+    STATE.lang = (nextLang === 'ro') ? 'ro' : 'ru';
+    safeStorage104('SET', 'ost_lang', STATE.lang);
+    var d = I18N[STATE.lang];
+
+    document.getElementById('ost-lang-ru').className = 'ost-lang-btn' + (STATE.lang === 'ru' ? ' active' : '');
+    document.getElementById('ost-lang-ro').className = 'ost-lang-btn' + (STATE.lang === 'ro' ? ' active' : '');
+    document.getElementById('ost-shop-title').textContent = d.shopTitle;
+    document.getElementById('ost-full-lbl').textContent = d.fullLbl;
+    document.getElementById('ost-search-input').placeholder = d.searchPh;
+    document.getElementById('ost-size-label').textContent = d.sizeLbl;
+    document.getElementById('ost-reset-btn').textContent = d.resetBtn;
+    document.getElementById('ost-modal-sz-lbl').textContent = d.pickSz;
+    document.getElementById('ost-inp-phone').placeholder = d.phPhone;
+    document.getElementById('ost-inp-name').placeholder = d.phName;
+    document.getElementById('ost-inp-note').placeholder = d.phNote;
+    document.getElementById('ost-submit-btn').textContent = d.submitOrd;
+    document.getElementById('ost-direct-hint').textContent = d.directHint;
+
+    var delivSel = document.getElementById('ost-inp-deliv');
+    delivSel.innerHTML = [d.deliv1, d.deliv2, d.deliv3].map(function(opt) {
+      return '<option value="' + safeStorage104('ESC', opt) + '">' + safeStorage104('ESC', opt) + '</option>';
+    }).join('');
+
+    if (!skipRender) {
+      renderFilterControls105();
+      applyFiltersAndRender103();
+    }
+  }
+  // Конец Глава 1, функция №06 из 06 в этой главе | Уникальный номер: 106C
+  
+  
+  
+  
+  
+  
+  
+  // # HTML-ГЛАВА 2 | ВЫРОВНЕННАЯ МОБИЛЬНАЯ СЕТКА ПО 2 КАРТОЧКИ, МЕТКА 🔥1 НА ПОСЛЕДНИХ ПАРАХ, ОКНО ЗАКАЗА В ВИДИМОЙ ЗОНЕ И СТАРТ
+  // (Вставить сразу после маркера 106C из HTML-Главы 1, чтобы получился единый файл vitrina-site-widget.html / index.html)
+
+  // === PUBLIC API ===
+
+  // Глава 2, функция №01 из 06 в этой главе | Уникальный номер: 201
+  function renderModelsGrid201(modelsList, optLimit) {
+    var grid = document.getElementById('ost-grid');
+    var d = I18N[STATE.lang] || I18N.ru;
+    grid.innerHTML = '';
+
+    if (!Array.isArray(modelsList) || modelsList.length === 0) {
+      grid.innerHTML = '<div class="ost-empty">' + safeStorage104('ESC', d.empty) + '</div>';
+      return;
+    }
+
+    var maxShow = optLimit || 80;
+    var slice = modelsList.slice(0, maxShow);
+    var isCompactMobile = (window.innerWidth <= 680 && STATE.cols !== '1');
+    var ordBtnLbl = isCompactMobile
+      ? d.ordShort
+      : ((STATE.lang === 'ro') ? d.ordShort : (STATE.buttons.order || d.ordShort));
+
+    for (var i = 0; i < slice.length; i++) {
+      (function(m) {
+        var card = document.createElement('div');
+        card.className = 'ost-card';
+
+        var titleTxt = (STATE.lang === 'ro' && m.name_ro) ? m.name_ro : (m.name_ru || m.parent_sku);
+        var descTxt = (STATE.lang === 'ro' && m.desc_ro) ? m.desc_ro : (m.desc_ru || '');
+        var matchedSzObj = null;
+        if (STATE.size) {
+          for (var z = 0; z < m.sizes.length; z++) {
+            if (String(m.sizes[z].size) === STATE.size) { matchedSzObj = m.sizes[z]; break; }
+          }
+        }
+        var showPrice = matchedSzObj ? matchedSzObj.price_lei : m.price_lei;
+        var showOld = matchedSzObj ? matchedSzObj.old_price_lei : m.old_price_lei;
+
+        var imgWrap = document.createElement('div');
+        imgWrap.className = 'ost-img-wrap';
+        imgWrap.onclick = function(ev) { openOrderModal202(m, STATE.size, ev); };
+
+        if (m.has_photo && m.photo_url) {
+          var img = document.createElement('img');
+          img.loading = 'lazy';
+          img.alt = titleTxt;
+          img.src = m.photo_url;
+          img.onerror = function() {
+            imgWrap.innerHTML = '<div class="ost-no-photo">📷<br>' + safeStorage104('ESC', d.noPhoto).replace('\n', '<br>') + '</div>';
+          };
+          imgWrap.appendChild(img);
+        } else {
+          imgWrap.innerHTML = '<div class="ost-no-photo">📷<br>' + safeStorage104('ESC', d.noPhoto).replace('\n', '<br>') + '</div>';
+        }
+
+        if (showOld > showPrice && showPrice > 0) {
+          var pct = Math.max(1, Math.round((1 - showPrice / showOld) * 100));
+          var saleBadge = document.createElement('span');
+          saleBadge.className = 'ost-sale-tag';
+          saleBadge.textContent = '-' + pct + '%';
+          imgWrap.appendChild(saleBadge);
+        }
+
+        var shBtn = document.createElement('button');
+        shBtn.type = 'button';
+        shBtn.className = 'ost-share-btn';
+        shBtn.title = 'Поделиться';
+        shBtn.textContent = '🔗';
+        shBtn.onclick = function(ev) { shareModelLink204(m, ev); };
+        imgWrap.appendChild(shBtn);
+
+        var body = document.createElement('div');
+        body.className = 'ost-body';
+
+        var tEl = document.createElement('div');
+        tEl.className = 'ost-title';
+        tEl.textContent = titleTxt;
+        body.appendChild(tEl);
+
+        if (descTxt) {
+          var dEl = document.createElement('div');
+          dEl.className = 'ost-desc';
+          dEl.textContent = descTxt;
+          body.appendChild(dEl);
+        }
+
+        var szRow = document.createElement('div');
+        szRow.className = 'ost-card-sizes';
+        for (var s = 0; s < m.sizes.length; s++) {
+          (function(szIt) {
+            if (szIt.stock <= 0) return;
+            var isLastOne = (szIt.stock === 1);
+            var isSelSz = Boolean(STATE.size && String(szIt.size) === STATE.size);
+            var sp = document.createElement('span');
+            sp.className = 'ost-mini-sz' + (isLastOne ? ' last1' : '') + (isSelSz ? ' hi' : '');
+            if (isLastOne) {
+              sp.title = d.lastOne;
+              sp.innerHTML = safeStorage104('ESC', szIt.size) + '<span class="ost-fire">🔥1</span>';
+            } else {
+              sp.textContent = szIt.size;
+            }
+            sp.onclick = function(ev) { openOrderModal202(m, String(szIt.size), ev); };
+            szRow.appendChild(sp);
+          })(m.sizes[s]);
+        }
+        body.appendChild(szRow);
+
+        var prRow = document.createElement('div');
+        prRow.className = 'ost-price-row';
+        prRow.innerHTML = '<span class="ost-price">' + safeStorage104('ESC', showPrice) + ' ' + safeStorage104('ESC', STATE.currency) + '</span>' +
+          ((showOld > showPrice) ? ('<span class="ost-old-price">' + safeStorage104('ESC', showOld) + ' ' + safeStorage104('ESC', STATE.currency) + '</span>') : '');
+        body.appendChild(prRow);
+
+        var ordBtn = document.createElement('button');
+        ordBtn.type = 'button';
+        ordBtn.className = 'ost-ord-btn';
+        ordBtn.textContent = ordBtnLbl;
+        ordBtn.onclick = function(ev) { openOrderModal202(m, STATE.size, ev); };
+        body.appendChild(ordBtn);
+
+        card.appendChild(imgWrap);
+        card.appendChild(body);
+        grid.appendChild(card);
+      })(slice[i]);
+    }
+
+    if (modelsList.length > maxShow) {
+      var moreWrap = document.createElement('div');
+      moreWrap.className = 'ost-empty';
+      moreWrap.style.padding = '14px';
+      var moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'ost-ord-btn';
+      moreBtn.style.maxWidth = '280px';
+      moreBtn.textContent = (STATE.lang === 'ro' ? 'Arată mai multe (' : 'Показать ещё (') + (modelsList.length - maxShow) + ')';
+      moreBtn.onclick = function() { renderModelsGrid201(modelsList, maxShow + 80); };
+      moreWrap.appendChild(moreBtn);
+      grid.appendChild(moreWrap);
+    }
+  }
+  // Конец Глава 2, функция №01 из 06 в этой главе | Уникальный номер: 201C
+
+  // Глава 2, функция №02 из 06 в этой главе | Уникальный номер: 202
+  function openOrderModal202(modelObj, preselectedSize, tapEv) {
+    if (!modelObj || !Array.isArray(modelObj.sizes) || modelObj.sizes.length === 0) return;
+    STATE.activeModel = modelObj;
+    STATE.lastTapY = (tapEv && typeof tapEv.clientY === 'number') ? tapEv.clientY : 0;
+
+    var d = I18N[STATE.lang] || I18N.ru;
+    var titleTxt = (STATE.lang === 'ro' && modelObj.name_ro) ? modelObj.name_ro : (modelObj.name_ru || modelObj.parent_sku);
+    document.getElementById('ost-modal-title').textContent = titleTxt;
+
+    var qtyInp = document.getElementById('ost-inp-qty');
+    qtyInp.value = '1';
+    qtyInp.oninput = function() { renderDirectMessengerLinks206(null); };
+
+    var resBox = document.getElementById('ost-order-result');
+    resBox.style.display = 'none';
+    resBox.textContent = '';
+
+    var subBtn = document.getElementById('ost-submit-btn');
+    subBtn.disabled = false;
+    subBtn.textContent = d.submitOrd;
+
+    var chosen = null;
+    var wantSz = String(preselectedSize || STATE.size || '').trim();
+    for (var i = 0; i < modelObj.sizes.length; i++) {
+      if (modelObj.sizes[i].stock <= 0) continue;
+      if (!chosen) chosen = modelObj.sizes[i];
+      if (wantSz && String(modelObj.sizes[i].size) === wantSz) {
+        chosen = modelObj.sizes[i];
+        break;
+      }
+    }
+    if (!chosen) chosen = modelObj.sizes[0];
+
+    var szBox = document.getElementById('ost-modal-sizes');
+    szBox.innerHTML = '';
+    for (var s = 0; s < modelObj.sizes.length; s++) {
+      (function(szIt) {
+        if (szIt.stock <= 0) return;
+        var isLastOne = (szIt.stock === 1);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ost-sz-chip' + (isLastOne ? ' last1' : '');
+        b.setAttribute('data-sku', szIt.sku);
+        b.setAttribute('data-last1', isLastOne ? '1' : '0');
+        if (isLastOne) {
+          b.title = d.lastOne;
+          b.innerHTML = safeStorage104('ESC', szIt.size) + '<span class="ost-fire">🔥1</span>';
+        } else {
+          b.textContent = szIt.size;
+        }
+        b.onclick = function() { selectModalSize205(szIt); };
+        szBox.appendChild(b);
+      })(modelObj.sizes[s]);
+    }
+
+    selectModalSize205(chosen);
+
+    var modalBg = document.getElementById('ost-modal-backdrop');
+    var modalCard = document.getElementById('ost-modal-card');
+    if (window.self !== window.top && window.innerHeight > 1050 && STATE.lastTapY > 0) {
+      var topOffset = Math.max(10, Math.min(window.innerHeight - 480, Math.round(STATE.lastTapY - 130)));
+      modalCard.style.margin = topOffset + 'px 0 auto 0';
+    } else {
+      modalCard.style.margin = 'auto 0';
+    }
+
+    modalBg.style.display = 'flex';
+    modalBg.scrollTop = 0;
+    setTimeout(function() {
+      try { modalCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_scErr) {}
+    }, 40);
+  }
+  // Конец Глава 2, функция №02 из 06 в этой главе | Уникальный номер: 202C
+
+  // Глава 2, функция №03 из 06 в этой главе | Уникальный номер: 203
+  async function submitShopOrder203(ev) {
+    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+    if (!STATE.activeModel || !STATE.activeSizeObj) return;
+
+    var d = I18N[STATE.lang] || I18N.ru;
+    var phoneRaw = String(document.getElementById('ost-inp-phone').value || '').trim();
+    var phoneDigits = phoneRaw.replace(/\D/g, '');
+    if (phoneDigits.length < 8) {
+      renderDirectMessengerLinks206(null, STATE.lang === 'ro' ? 'Introduceți numărul de telefon (min. 8 cifre)' : 'Введите корректный номер телефона (мин. 8 цифр)');
+      document.getElementById('ost-inp-phone').focus();
+      return;
+    }
+
+    var cliName = String(document.getElementById('ost-inp-name').value || '').trim();
+    var maxAllowed = Math.min(20, Math.max(1, STATE.activeSizeObj.stock || 1));
+    var qtyVal = Math.min(maxAllowed, Math.max(1, parseInt(document.getElementById('ost-inp-qty').value || '1', 10) || 1));
+    var delivVal = String(document.getElementById('ost-inp-deliv').value || d.deliv1).trim();
+    var noteVal = String(document.getElementById('ost-inp-note').value || '').trim();
+
+    safeStorage104('SET', 'ost_cli_phone', phoneRaw);
+    safeStorage104('SET', 'ost_cli_name', cliName);
+
+    var subBtn = document.getElementById('ost-submit-btn');
+    subBtn.disabled = true;
+    subBtn.textContent = d.sending;
+
+    var srcHost = (window.self === window.top && String(window.location.hostname || '').indexOf('github.io') !== -1)
+      ? 'Витрина Fullscreen'
+      : 'Google Сайт';
+
+    var reqPayload = {
+      action: 'create_shop_order',
+      source: srcHost,
+      sku: STATE.activeSizeObj.sku,
+      parent_sku: STATE.activeModel.parent_sku,
+      size: STATE.activeSizeObj.size,
+      qty: qtyVal,
+      phone: phoneRaw,
+      client_name: cliName,
+      delivery_mode: delivVal,
+      comment: noteVal
+    };
+
+    var resData = null;
+    for (var att = 0; att < 3; att++) {
+      try {
+        var resp = await fetch(STATE.execUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(reqPayload),
+          credentials: 'omit'
+        });
+        resData = await resp.json();
+        if (resData && resData.lock_busy && att < 2) {
+          await new Promise(function(r) { setTimeout(r, 1800); });
+          continue;
+        }
+        break;
+      } catch (_postErr) {
+        if (att < 2) await new Promise(function(r) { setTimeout(r, 1400); });
+      }
+    }
+
+    subBtn.disabled = false;
+    subBtn.textContent = d.submitOrd;
+
+    var resBox = document.getElementById('ost-order-result');
+    if (resData && resData.ok) {
+      resBox.style.display = 'block';
+      resBox.textContent = d.ordSaved.replace('{id}', String(resData.order_id || ''));
+      if (resData.seller_links) renderDirectMessengerLinks206(resData.seller_links);
+    } else {
+      var errTxt = (resData && resData.error) ? resData.error : 'Не удалось сохранить заявку — напишите напрямую по кнопкам ниже.';
+      renderDirectMessengerLinks206(null, errTxt);
+    }
+  }
+  // Конец Глава 2, функция №03 из 06 в этой главе | Уникальный номер: 203C
+
+  // === PRIVATE CORE ===
+
+  // Глава 2, функция №04 из 06 в этой главе | Уникальный номер: 204
+  function shareModelLink204(modelObj, ev) {
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    if (!modelObj) return;
+    var d = I18N[STATE.lang] || I18N.ru;
+    var base = STATE.siteUrl || STATE.fullscreenUrl || String(window.location.href || '').split('?')[0];
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    var url = base + sep + 'm=' + encodeURIComponent(modelObj.parent_sku) +
+      (STATE.size ? ('&sz=' + encodeURIComponent(STATE.size)) : '') + '&lang=' + STATE.lang;
+    var titleTxt = (STATE.lang === 'ro' && modelObj.name_ro) ? modelObj.name_ro : (modelObj.name_ru || modelObj.parent_sku);
+    var shareLine = titleTxt + ' — ' + modelObj.price_lei + ' ' + STATE.currency + '\n' + url;
+
+    var copyFallback = function(txt) {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_ignore) {}
+      document.body.removeChild(ta);
+      renderDirectMessengerLinks206('TOAST_ONLY', d.copied);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareLine).then(function() {
+        renderDirectMessengerLinks206('TOAST_ONLY', d.copied);
+      }).catch(function() { copyFallback(shareLine); });
+    } else {
+      copyFallback(shareLine);
+    }
+  }
+  // Конец Глава 2, функция №04 из 06 в этой главе | Уникальный номер: 204C
+
+  // Глава 2, функция №05 из 06 в этой главе | Уникальный номер: 205
+  function selectModalSize205(sizeObj) {
+    if (!sizeObj || !STATE.activeModel) return;
+    STATE.activeSizeObj = sizeObj;
+    var d = I18N[STATE.lang] || I18N.ru;
+
+    var stockNote = (sizeObj.stock === 1)
+      ? ('🔥 ' + d.lastOne)
+      : (d.inStockLbl + ': ' + sizeObj.stock);
+    document.getElementById('ost-modal-sku').textContent = d.artLbl + STATE.activeModel.parent_sku +
+      ' | SKU: ' + sizeObj.sku + ' (' + stockNote + ')';
+
+    document.getElementById('ost-modal-price').innerHTML = safeStorage104('ESC', sizeObj.price_lei) + ' ' +
+      safeStorage104('ESC', STATE.currency) +
+      ((sizeObj.old_price_lei > sizeObj.price_lei)
+        ? (' <span class="ost-old-price">' + safeStorage104('ESC', sizeObj.old_price_lei) + ' ' + safeStorage104('ESC', STATE.currency) + '</span>')
+        : '');
+
+    var qtyInp = document.getElementById('ost-inp-qty');
+    var maxQ = Math.min(20, Math.max(1, sizeObj.stock || 1));
+    qtyInp.max = String(maxQ);
+    if ((parseInt(qtyInp.value || '1', 10) || 1) > maxQ) qtyInp.value = String(maxQ);
+
+    var chips = document.getElementById('ost-modal-sizes').querySelectorAll('button');
+    for (var i = 0; i < chips.length; i++) {
+      var isCur = chips[i].getAttribute('data-sku') === String(sizeObj.sku);
+      var isLast = chips[i].getAttribute('data-last1') === '1';
+      chips[i].className = 'ost-sz-chip' + (isLast ? ' last1' : '') + (isCur ? ' active' : '');
+    }
+    renderDirectMessengerLinks206(null);
+  }
+  // Конец Глава 2, функция №05 из 06 в этой главе | Уникальный номер: 205C
+
+  // Глава 2, функция №06 из 06 в этой главе | Уникальный номер: 206
+  function renderDirectMessengerLinks206(customLinksObj, optToastMsg) {
+    if (optToastMsg) {
+      var tst = document.getElementById('ost-toast');
+      tst.textContent = optToastMsg;
+      tst.style.display = 'block';
+      clearTimeout(renderDirectMessengerLinks206._tmr);
+      renderDirectMessengerLinks206._tmr = setTimeout(function() { tst.style.display = 'none'; }, 2800);
+      if (customLinksObj === 'TOAST_ONLY') return;
+    }
+    if (!STATE.activeModel || !STATE.activeSizeObj) return;
+
+    var box = document.getElementById('ost-direct-box');
+    var m = STATE.activeModel, sz = STATE.activeSizeObj;
+    var titleTxt = (STATE.lang === 'ro' && m.name_ro) ? m.name_ro : (m.name_ru || m.parent_sku);
+    var qty = Math.min(20, Math.max(1, parseInt(document.getElementById('ost-inp-qty').value || '1', 10) || 1));
+    var totalPrice = Math.round(sz.price_lei * qty * 100) / 100;
+    var msg = (STATE.lang === 'ro')
+      ? ('Bună ziua! Doresc să comand: ' + titleTxt + ' | Mărime: ' + sz.size + (qty > 1 ? (' × ' + qty) : '') + ' | ' + totalPrice + ' ' + STATE.currency + ' (Cod: ' + m.parent_sku + '). Este în stoc?')
+      : ('Здравствуйте! Хочу заказать: ' + titleTxt + ' | Размер: ' + sz.size + (qty > 1 ? (' × ' + qty + ' шт.') : '') + ' | ' + totalPrice + ' ' + STATE.currency + ' (Арт.: ' + m.parent_sku + '). Есть в наличии?');
+
+    var ct = m.contact || {};
+    var phDigits = String(ct.phone || '+37368999666').replace(/\D/g, '') || '37368999666';
+    var rawTgUser = String(
+      (customLinksObj && customLinksObj.tg_user) ||
+      ct.tg_user ||
+      String(ct.telegram_url || '').replace(/^(?:https?:\/\/)?(?:www\.)?t\.me\//i, '').split(/[?#\/]/)[0] ||
+      'Emergencimd'
+    ).replace(/^@+/, '').trim();
+    var tgUser = /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(rawTgUser) ? rawTgUser : 'Emergencimd';
+    var sep = STATE.execUrl.indexOf('?') >= 0 ? '&' : '?';
+
+    var vUrl = (customLinksObj && customLinksObj.viber)
+      ? customLinksObj.viber
+      : (STATE.execUrl + sep + 'action=viber_chat&phone=' + phDigits + '&text=' + encodeURIComponent(msg));
+    var wUrl = (customLinksObj && customLinksObj.whatsapp)
+      ? customLinksObj.whatsapp
+      : ('https://wa.me/' + phDigits + '?text=' + encodeURIComponent(msg));
+    var tUrl = (customLinksObj && customLinksObj.telegram)
+      ? customLinksObj.telegram
+      : ('https://t.me/' + tgUser + '?text=' + encodeURIComponent(msg));
+
+    var lblV = (STATE.lang === 'ro') ? '🟣 Scrie pe Viber' : (STATE.buttons.viber || '🟣 Написать в Viber');
+    var lblW = (STATE.lang === 'ro') ? '🟢 Scrie pe WhatsApp' : (STATE.buttons.whatsapp || '🟢 Написать в WhatsApp');
+    var lblT = (STATE.lang === 'ro') ? '✈️ Scrie pe Telegram' : (STATE.buttons.telegram || '✈️ Написать в Telegram');
+
+    box.innerHTML =
+      '<a class="ost-m-lnk ost-viber" target="_blank" rel="noopener noreferrer" href="' + safeStorage104('ESC', vUrl) + '">' + safeStorage104('ESC', lblV) + '</a>' +
+      '<a class="ost-m-lnk ost-wa" target="_blank" rel="noopener noreferrer" href="' + safeStorage104('ESC', wUrl) + '">' + safeStorage104('ESC', lblW) + '</a>' +
+      '<a class="ost-m-lnk ost-tg" target="_blank" rel="noopener noreferrer" href="' + safeStorage104('ESC', tUrl) + '">' + safeStorage104('ESC', lblT) + '</a>';
+  }
+  // Конец Глава 2, функция №06 из 06 в этой главе | Уникальный номер: 206C
+
+  await bootShopWidget101();
+})();
+</script>
+</body>
+</html>
