@@ -1,4 +1,4 @@
-<!-- # HTML-ГЛАВА 1 | МОБИЛЬНЫЙ КАРКАС ВИТРИНЫ v4.5, ШРИФТЫ 16PX, ПЕРЕКЛЮЧАТЕЛЬ ⊞ 2 / ▭ 1, КНОПКА «НА ВЕСЬ ЭКРАН» И ЗАГРУЗКА КАТАЛОГА -->
+<!-- # HTML-ГЛАВА 1 | МОБИЛЬНЫЙ КАРКАС ВИТРИНЫ v5.1, СЕТКА ⊞ 2 / ▭ 1, ЛАЙТБОКС «ФОТО КРУПНО», СЧЁТЧИКИ РАЗМЕРОВ И 24Ч-СИНХРОНИЗАЦИЯ ГРУПП -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -17,15 +17,18 @@
   .ost-lang-btn, .ost-icon-btn, .ost-view-btn, .ost-full-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-weight: 700; font-size: 12px; padding: 6px 9px; border-radius: 8px; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; touch-action: manipulation; line-height: 1.1; }
   .ost-lang-btn.active, .ost-view-btn.active { background: #1f4e78; color: #fff; border-color: #1f4e78; }
   .ost-full-btn { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-  .ost-bar2 { display: grid; grid-template-columns: 1fr 190px; gap: 8px; margin-bottom: 8px; }
+  .ost-bar2 { display: grid; grid-template-columns: 1fr 195px; gap: 8px; margin-bottom: 8px; }
   .ost-inp, .ost-sel { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; background: #fff; color: #0f172a; outline: none; }
   .ost-inp:focus, .ost-sel:focus { border-color: #1f4e78; box-shadow: 0 0 0 2px rgba(31,78,120,0.14); }
   .ost-pills, .ost-sizes { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
   .ost-pills::-webkit-scrollbar, .ost-sizes::-webkit-scrollbar { display: none; }
   .ost-pill { flex: 0 0 auto; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 99px; cursor: pointer; touch-action: manipulation; }
+  .ost-pill.sale-pill { border-color: #fecaca; background: #fef2f2; color: #b91c1c; font-weight: 700; }
   .ost-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
   .ost-sz-lbl { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #475569; margin-right: 2px; }
-  .ost-sz-chip { flex: 0 0 auto; min-width: 38px; height: 34px; padding: 0 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-size: 13px; font-weight: 700; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 2px; touch-action: manipulation; }
+  .ost-sz-chip { flex: 0 0 auto; min-width: 40px; height: 34px; padding: 0 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-size: 13px; font-weight: 700; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; touch-action: manipulation; }
+  .ost-sz-cnt { font-size: 10.5px; font-weight: 600; color: #64748b; }
+  .ost-sz-chip.active .ost-sz-cnt { color: #451a03; }
   .ost-sz-chip.last1 { border-color: #fb923c; background: #fff7ed; }
   .ost-sz-chip.active { background: #f59e0b; color: #000; border-color: #d97706; box-shadow: 0 1px 4px rgba(245,158,11,0.4); }
   .ost-reset-bar { display: none; align-items: center; justify-content: space-between; gap: 8px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 6px 10px; margin-top: 6px; font-size: 12px; color: #92400e; }
@@ -35,14 +38,17 @@
   @media (max-width: 980px) { .ost-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .ost-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.15s; min-width: 0; }
   .ost-card:hover { box-shadow: 0 6px 18px rgba(15,23,42,0.09); }
-  .ost-img-wrap { position: relative; width: 100%; padding-top: 100%; background: #f8fafc; overflow: hidden; cursor: pointer; }
+  .ost-img-wrap { position: relative; width: 100%; padding-top: 100%; background: #f8fafc; overflow: hidden; cursor: zoom-in; }
   .ost-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ost-no-photo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; font-size: 12px; font-weight: 600; text-align: center; padding: 10px; background: linear-gradient(145deg,#f8fafc,#e2e8f0); }
   .ost-sale-tag { position: absolute; top: 7px; left: 7px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 6px; border-radius: 6px; }
+  .ost-zoom-hint { position: absolute; bottom: 7px; right: 7px; background: rgba(15,23,42,0.68); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; pointer-events: none; }
   .ost-share-btn { position: absolute; top: 7px; right: 7px; width: 30px; height: 30px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); color: #1e293b; font-size: 13px; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; }
   .ost-body { padding: 10px; display: flex; flex-direction: column; flex: 1; gap: 6px; min-width: 0; }
   .ost-title { font-size: 13.5px; font-weight: 700; line-height: 1.3; color: #0f172a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; word-break: break-word; }
-  .ost-desc { font-size: 11.5px; color: #64748b; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ost-exp-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 8px; font-size: 11.5px; color: #334155; line-height: 1.38; display: flex; flex-direction: column; gap: 4px; }
+  .ost-exp-line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ost-modal .ost-exp-line { -webkit-line-clamp: 5; }
   .ost-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: auto; }
   .ost-price { font-size: 17px; font-weight: 800; color: #1f4e78; }
   .ost-old-price { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
@@ -53,8 +59,9 @@
   .ost-fire { font-size: 10px; line-height: 1; }
   .ost-ord-btn { width: 100%; border: none; background: #1f4e78; color: #fff; font-weight: 700; font-size: 13px; padding: 9px 8px; border-radius: 8px; cursor: pointer; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; touch-action: manipulation; }
   .ost-ord-btn:hover { background: #163a5c; }
+  .ost-ord-btn:disabled { opacity: 0.65; cursor: wait; }
   .ost-empty { grid-column: 1 / -1; background: #fff; border-radius: 12px; padding: 28px 14px; text-align: center; color: #475569; border: 1px dashed #cbd5e1; }
-  .ost-modal-bg { position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,0.62); display: none; align-items: flex-start; justify-content: center; padding: 14px 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .ost-modal-bg { position: fixed; inset: 0; z-index: 9998; background: rgba(15,23,42,0.65); display: none; align-items: flex-start; justify-content: center; padding: 14px 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .ost-modal { background: #fff; width: 100%; max-width: 440px; border-radius: 14px; padding: 15px; position: relative; margin: auto 0; box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
   .ost-m-close { position: absolute; top: 10px; right: 10px; border: none; background: #f1f5f9; width: 32px; height: 32px; border-radius: 50%; font-size: 19px; cursor: pointer; }
   .ost-m-grid { display: grid; gap: 8px; margin-top: 10px; }
@@ -62,7 +69,17 @@
   .ost-m-lnk { display: block; text-align: center; text-decoration: none; color: #fff; font-weight: 700; font-size: 13.5px; padding: 10px; border-radius: 8px; }
   .ost-viber { background: #7360f2; } .ost-wa { background: #16a34a; } .ost-tg { background: #0284c7; }
   .ost-ok-box { display: none; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; padding: 10px; border-radius: 8px; font-size: 13px; margin-top: 8px; font-weight: 600; }
-  #ost-toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10000; background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; display: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25); max-width: 92vw; text-align: center; }
+  .ost-lb-bg { position: fixed; inset: 0; z-index: 9999; background: rgba(9,13,22,0.96); display: none; flex-direction: column; justify-content: space-between; color: #fff; user-select: none; }
+  .ost-lb-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: rgba(15,23,42,0.75); gap: 8px; z-index: 2; }
+  .ost-lb-tinfo { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .ost-lb-btn { border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .ost-lb-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+  .ost-lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.12s ease-out; transform-origin: center center; }
+  .ost-lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 20px; cursor: pointer; z-index: 3; }
+  .ost-lb-prev { left: 10px; } .ost-lb-next { right: 10px; }
+  .ost-lb-bot { background: rgba(15,23,42,0.92); padding: 10px 12px 14px; border-top: 1px solid rgba(255,255,255,0.12); z-index: 2; }
+  .ost-lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+  #ost-toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10001; background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; display: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25); max-width: 92vw; text-align: center; }
   @media (max-width: 680px) {
     #ost-vitrina-app { padding: 6px; }
     .ost-top { position: static; padding: 9px; margin-bottom: 8px; border-radius: 10px; }
@@ -72,7 +89,7 @@
     .ost-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .ost-grid .ost-body { padding: 8px; gap: 5px; }
     .ost-grid .ost-title { font-size: 12.5px; line-height: 1.26; min-height: 32px; }
-    .ost-grid .ost-desc { display: none; }
+    .ost-grid .ost-exp-box { display: none; }
     .ost-grid .ost-price { font-size: 15.5px; }
     .ost-grid .ost-old-price { font-size: 11px; }
     .ost-grid .ost-mini-sz { font-size: 10.5px; padding: 2px 5px; }
@@ -80,7 +97,8 @@
     .ost-grid.cols-1 { grid-template-columns: 1fr; gap: 11px; }
     .ost-grid.cols-1 .ost-body { padding: 11px; gap: 6px; }
     .ost-grid.cols-1 .ost-title { font-size: 15px; min-height: 0; -webkit-line-clamp: 3; }
-    .ost-grid.cols-1 .ost-desc { display: -webkit-box; font-size: 13px; -webkit-line-clamp: 3; }
+    .ost-grid.cols-1 .ost-exp-box { display: flex; font-size: 12.5px; }
+    .ost-grid.cols-1 .ost-exp-line { -webkit-line-clamp: 4; }
     .ost-grid.cols-1 .ost-price { font-size: 18px; }
     .ost-grid.cols-1 .ost-mini-sz { font-size: 12px; padding: 4px 8px; }
     .ost-grid.cols-1 .ost-ord-btn { font-size: 14px; padding: 10px 8px; }
@@ -97,8 +115,8 @@
         <span class="ost-badge" id="ost-count-badge">...</span>
       </div>
       <div class="ost-tools">
-        <a class="ost-full-btn" id="ost-full-btn" href="https://069888666.github.io/shop-photos/" target="_blank" rel="noopener noreferrer" title="Открыть на весь экран">⛶ <span id="ost-full-lbl">На весь экран</span></a>
-        <button type="button" class="ost-view-btn" id="ost-view-btn" title="Переключить сетку (2 в ряд / 1 крупно)">⊞ 2</button>
+        <a class="ost-full-btn" id="ost-full-btn" href="https://069888666.github.io/shop-photos/" target="_blank" rel="noopener noreferrer">⛶ <span id="ost-full-lbl">На весь экран</span></a>
+        <button type="button" class="ost-view-btn" id="ost-view-btn" title="2 в ряд / 1 крупно">⊞ 2</button>
         <button type="button" class="ost-lang-btn active" id="ost-lang-ru">RU</button>
         <button type="button" class="ost-lang-btn" id="ost-lang-ro">RO</button>
         <button type="button" class="ost-icon-btn" id="ost-btn-refresh" title="Обновить">↻</button>
@@ -121,12 +139,36 @@
 
   <div class="ost-grid" id="ost-grid"></div>
 
+  <div class="ost-lb-bg" id="ost-lb-backdrop">
+    <div class="ost-lb-top">
+      <div class="ost-lb-tinfo" id="ost-lb-title"></div>
+      <span style="font-size:12px;opacity:0.8" id="ost-lb-counter"></span>
+      <button type="button" class="ost-lb-btn" id="ost-lb-zoom-btn">🔍 +</button>
+      <button type="button" class="ost-lb-btn" id="ost-lb-share">📤</button>
+      <button type="button" class="ost-lb-btn" id="ost-lb-close">✕</button>
+    </div>
+    <div class="ost-lb-stage" id="ost-lb-stage">
+      <button type="button" class="ost-lb-nav ost-lb-prev" id="ost-lb-prev">‹</button>
+      <img id="ost-lb-img" alt="">
+      <button type="button" class="ost-lb-nav ost-lb-next" id="ost-lb-next">›</button>
+    </div>
+    <div class="ost-lb-bot">
+      <div class="ost-lb-bar">
+        <div id="ost-lb-price" style="font-size:18px;font-weight:800;color:#fbbf24"></div>
+        <div style="font-size:11.5px;color:#cbd5e1" id="ost-lb-hint">Щипок / 2× касание — приблизить</div>
+      </div>
+      <div class="ost-card-sizes" id="ost-lb-sizes" style="margin-bottom:8px"></div>
+      <button type="button" class="ost-ord-btn" id="ost-lb-order-btn" style="background:#f59e0b;color:#000;font-size:14px;padding:11px">🛒 Выбрать размер / Заказать</button>
+    </div>
+  </div>
+
   <div class="ost-modal-bg" id="ost-modal-backdrop">
     <div class="ost-modal" id="ost-modal-card">
       <button type="button" class="ost-m-close" id="ost-modal-close">×</button>
       <div style="font-weight:800;font-size:15px;padding-right:32px" id="ost-modal-title"></div>
       <div style="font-size:12px;color:#64748b;margin-top:2px" id="ost-modal-sku"></div>
       <div style="font-size:18px;font-weight:800;color:#1f4e78;margin:6px 0" id="ost-modal-price"></div>
+      <div class="ost-exp-box" id="ost-modal-exp" style="display:none;margin-bottom:8px"></div>
       <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:4px" id="ost-modal-sz-lbl">Выберите размер:</div>
       <div class="ost-card-sizes" id="ost-modal-sizes"></div>
 
@@ -160,38 +202,42 @@
   var MEM_STORE = {};
   var I18N = {
     ru: {
-      shopTitle: '🛍 Piața Centrală — Витрина', modelsCnt: 'Моделей: ', searchPh: 'Поиск по названию, цвету или артикулу...',
-      allCats: 'Все категории', sizeLbl: 'Размер:', allSizes: 'Все', resetBtn: 'Сбросить', fullLbl: 'На весь экран',
-      pillAll: 'Все товары', pillMen: 'Мужские', pillWomen: 'Женские', pillWinter: 'Зима / Мех', pillSummer: 'Лето', pillSale: 'Акции %',
-      loading: 'Загружаем живые остатки со складов...', empty: 'По выбранным фильтрам ничего не найдено.',
-      noPhoto: 'Фото готовится\nВ наличии на точке', ordShort: '🛒 Выбрать размер', pickSz: 'Выберите размер (🔥 — осталась 1 пара):',
+      shopTitle: '🛍 Piața Centrală — Витрина', modelsCnt: 'Моделей: ', searchPh: 'Поиск (кроссовки, adidași, артикул, цвет)...',
+      allCats: 'Все категории', sizeLbl: 'Мой размер:', allSizes: 'Все', resetBtn: 'Сбросить', fullLbl: 'На весь экран',
+      pillAll: 'Все товары', pillSale: '🔥 Скидки', pillMen: 'Мужские', pillWomen: 'Женские', pillWinter: 'Зима / Мех', pillSummer: 'Лето',
+      loading: 'Загружаем живые остатки с точек...', empty: 'По выбранным фильтрам ничего не найдено.',
+      noPhoto: 'Фото готовится\nВ наличии на точке', zoomBadge: '🔍 Фото крупно', zoomHint: 'Щипок / 2× касание — приблизить',
+      ordShort: '🛒 Заказать', pickSz: 'Выберите размер (🔥 — осталась 1 пара):',
       lastOne: 'Осталась 1 пара!', phPhone: 'Ваш телефон (068 / 069 / 079...)', phName: 'Ваше имя', phNote: 'Комментарий (по желанию)',
       deliv1: 'Самовывоз (Центральный рынок)', deliv2: 'Доставка по Кишинёву', deliv3: 'Отправка по Молдове',
-      submitOrd: '✅ Забронировать размер (проверка на полке)', sending: 'Отправляем заявку...',
-      directHint: 'Или напишите сразу в мессенджер (модель и размер уже заполнены):',
-      ordSaved: 'Заявка №{id} принята! Мы проверим пару на полке. Можете сразу написать продавцу ниже:',
-      copied: 'Ссылка и описание скопированы!', artLbl: 'Артикул: ', inStockLbl: 'в наличии'
+      submitOrd: '✅ Забронировать размер (без предоплаты)', sending: 'Отправляем бронь...',
+      directHint: 'Или напишите сразу на точку с наличием размера:',
+      ordSaved: 'Заявка №{id} принята! Пара проверяется на полке. Можете сразу написать продавцу:',
+      copied: 'Ссылка на модель скопирована!', artLbl: 'Артикул: ', inStockLbl: 'в наличии'
     },
     ro: {
-      shopTitle: '🛍 Piața Centrală — Stoc viu', modelsCnt: 'Modele: ', searchPh: 'Căutare după denumire, culoare sau cod...',
-      allCats: 'Toate categoriile', sizeLbl: 'Mărime:', allSizes: 'Toate', resetBtn: 'Resetează', fullLbl: 'Ecran complet',
-      pillAll: 'Toate', pillMen: 'Bărbați', pillWomen: 'Femei', pillWinter: 'Iarnă / Blană', pillSummer: 'Vară', pillSale: 'Reduceri %',
+      shopTitle: '🛍 Piața Centrală — Stoc viu', modelsCnt: 'Modele: ', searchPh: 'Căutare (adidași, кроссовки, cod, culoare)...',
+      allCats: 'Toate categoriile', sizeLbl: 'Mărimea mea:', allSizes: 'Toate', resetBtn: 'Resetează', fullLbl: 'Ecran complet',
+      pillAll: 'Toate', pillSale: '🔥 Reduceri', pillMen: 'Bărbați', pillWomen: 'Femei', pillWinter: 'Iarnă / Blană', pillSummer: 'Vară',
       loading: 'Se încarcă stocul real din gherete...', empty: 'Nu s-au găsit modele după filtrele selectate.',
-      noPhoto: 'Foto în curând\nDisponibil în stoc', ordShort: '🛒 Alege mărimea', pickSz: 'Alegeți mărimea (🔥 — ultima pereche):',
+      noPhoto: 'Foto în curând\nDisponibil în stoc', zoomBadge: '🔍 Foto mare', zoomHint: 'Atingeți 2× pentru zoom',
+      ordShort: '🛒 Comandă', pickSz: 'Alegeți mărimea (🔥 — ultima pereche):',
       lastOne: 'Ultima pereche!', phPhone: 'Telefonul dvs. (068 / 069 / 079...)', phName: 'Numele dvs.', phNote: 'Comentariu (opțional)',
       deliv1: 'Ridicare personală (Piața Centrală)', deliv2: 'Livrare în Chișinău', deliv3: 'Livrare în Moldova',
-      submitOrd: '✅ Rezervă mărimea (verificare pe raft)', sending: 'Se trimite cererea...',
-      directHint: 'Sau scrieți direct vânzătorului (modelul și mărimea sunt completate):',
+      submitOrd: '✅ Rezervă mărimea (fără avans)', sending: 'Se trimite rezervarea...',
+      directHint: 'Sau scrieți direct la punctul cu mărimea în stoc:',
       ordSaved: 'Cererea nr. {id} a fost înregistrată! Verificăm perechea pe raft:',
-      copied: 'Linkul și descrierea au fost copiate!', artLbl: 'Cod: ', inStockLbl: 'în stoc'
+      copied: 'Linkul modelului a fost copiat!', artLbl: 'Cod: ', inStockLbl: 'în stoc'
     }
   };
 
   var STATE = {
-    execUrl: DEFAULT_EXEC_URL, siteUrl: '', fullscreenUrl: DEFAULT_FULL_URL,
-    currency: 'Lei', lang: 'ru', cols: '2',
-    models: [], filtered: [], buttons: {}, q: '', cat: '', tagFilter: '', size: '',
-    activeModel: null, activeSizeObj: null, lastTapY: 0, aborted: false
+    execUrl: DEFAULT_EXEC_URL, siteUrl: '', fullscreenUrl: DEFAULT_FULL_URL, botUsername: 'piatacentrala_bot',
+    currency: 'Lei', lang: 'ru', cols: '2', sid: '', isStaff: false, attributedGroup: '',
+    dedupMinutes: 15, attributionHours: 24, smartContactByStock: true, msgTemplate: '',
+    pointsContacts: {}, models: [], filtered: [], buttons: {}, q: '', cat: '', tagFilter: '', size: '',
+    activeModel: null, activeSizeObj: null, lbPhotos: [], lbIdx: 0, lbZoom: 1,
+    evQueue: [], evTimer: null, submittingOrder: false, deepOpenSku: '', lastTapY: 0, aborted: false
   };
   window.__ostStopWidget = function() { STATE.aborted = true; };
 
@@ -199,6 +245,7 @@
 
   // Глава 1, функция №01 из 06 в этой главе | Уникальный номер: 101
   async function bootShopWidget101() {
+    STATE.sid = safeStorage104('SID');
     var savedLang = safeStorage104('GET', 'ost_lang');
     if (savedLang === 'ro' || savedLang === 'ru') STATE.lang = savedLang;
     var savedSz = safeStorage104('GET', 'ost_size');
@@ -209,13 +256,22 @@
     try {
       var sp = new URLSearchParams(window.location.search || window.location.hash.replace(/^#/, '?'));
       if (sp.get('lang') === 'ro' || sp.get('lang') === 'ru') STATE.lang = sp.get('lang');
-      if (sp.get('sz')) STATE.size = sp.get('sz');
-      if (sp.get('m')) STATE.q = sp.get('m');
+      if (sp.get('sz')) { STATE.size = sp.get('sz'); safeStorage104('SET', 'ost_size', STATE.size); }
+      if (sp.get('m')) { STATE.q = sp.get('m'); STATE.deepOpenSku = sp.get('m'); }
       if (sp.get('cols') === '1' || sp.get('cols') === '2') STATE.cols = sp.get('cols');
+      if (sp.get('staff') === '1') safeStorage104('SET', 'ost_is_staff', '1');
+      else if (sp.get('staff') === '0') safeStorage104('SET', 'ost_is_staff', '');
+      var urlSrc = String(sp.get('src') || sp.get('utm_source') || '').trim();
+      if (urlSrc) {
+        if (urlSrc.charAt(0) !== '@' && !/^-?\d+$/.test(urlSrc) && urlSrc.toUpperCase() !== 'SITE') urlSrc = '@' + urlSrc;
+        safeStorage104('SET', 'ost_attr_json', JSON.stringify({ grp: urlSrc, ts: Date.now() }));
+      }
       if (window.self === window.top && String(window.location.hostname || '').indexOf('github.io') !== -1) {
         document.getElementById('ost-full-btn').style.display = 'none';
       }
     } catch (_ignoreUrl) {}
+
+    STATE.isStaff = (safeStorage104('GET', 'ost_is_staff') === '1');
 
     var syncGridMode = function() {
       var vBtn = document.getElementById('ost-view-btn'), gEl = document.getElementById('ost-grid');
@@ -228,6 +284,7 @@
       STATE.cols = (STATE.cols === '2') ? '1' : '2';
       safeStorage104('SET', 'ost_cols', STATE.cols);
       syncGridMode();
+      applyFiltersAndRender103();
     };
 
     document.getElementById('ost-lang-ru').onclick = function() { applyLangUi106('ru'); };
@@ -240,6 +297,7 @@
     };
     document.getElementById('ost-cat-select').onchange = function(e) {
       STATE.cat = String(e.target.value || '');
+      renderFilterControls105();
       applyFiltersAndRender103();
     };
     document.getElementById('ost-reset-btn').onclick = function() {
@@ -261,6 +319,12 @@
     document.getElementById('ost-inp-phone').value = safeStorage104('GET', 'ost_cli_phone') || '';
     document.getElementById('ost-inp-name').value = safeStorage104('GET', 'ost_cli_name') || '';
 
+    window.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'hidden' && typeof trackAndFlushEvents206 === 'function') {
+        trackAndFlushEvents206('FLUSH');
+      }
+    });
+
     applyLangUi106(STATE.lang, true);
     await loadShopCatalog102(false);
   }
@@ -280,15 +344,24 @@
         var data = await resp.json();
         if (data && data.ok && Array.isArray(data.models)) { payload = data; break; }
       } catch (_netErr) {
-        if (attempt === 0) await new Promise(function(r) { setTimeout(r, 1200); });
+        if (attempt === 0) await new Promise(function(r) { setTimeout(r, 900); });
       }
     }
 
     if (!payload) {
+      try {
+        var snapBase = (STATE.fullscreenUrl || DEFAULT_FULL_URL).replace(/\/?$/, '/');
+        var snapResp = await fetch(snapBase + 'catalog_snap.json?_t=' + Math.floor(Date.now() / 60000), { method: 'GET', credentials: 'omit' });
+        if (snapResp.ok) {
+          var snapData = await snapResp.json();
+          if (snapData && Array.isArray(snapData.models)) payload = snapData;
+        }
+      } catch (_snapErr) {}
+    }
+
+    if (!payload) {
       var cachedRaw = safeStorage104('GET', 'ost_last_catalog_json');
-      if (cachedRaw) {
-        try { payload = JSON.parse(cachedRaw); } catch (_e2) {}
-      }
+      if (cachedRaw) { try { payload = JSON.parse(cachedRaw); } catch (_e2) {} }
     } else {
       safeStorage104('SET', 'ost_last_catalog_json', JSON.stringify(payload));
     }
@@ -298,13 +371,24 @@
       return;
     }
 
+    var cfg = payload.config || {};
     STATE.currency = payload.currency || 'Lei';
-    if (payload.exec_url && payload.exec_url.indexOf('https://script.google.com/') === 0) STATE.execUrl = payload.exec_url;
-    STATE.siteUrl = payload.site_url || '';
-    if (payload.fullscreen_url && /^https?:\/\//i.test(payload.fullscreen_url)) STATE.fullscreenUrl = payload.fullscreen_url;
+    var nextExec = cfg.exec_url || payload.exec_url || '';
+    if (nextExec && nextExec.indexOf('https://script.google.com/') === 0) STATE.execUrl = nextExec;
+    STATE.siteUrl = cfg.public_site_url || payload.site_url || STATE.siteUrl;
+    var nextGh = cfg.github_pages_url || payload.fullscreen_url || '';
+    if (nextGh && /^https?:\/\//i.test(nextGh)) STATE.fullscreenUrl = nextGh;
+    if (cfg.bot_username) STATE.botUsername = String(cfg.bot_username).replace(/^@/, '');
+    if (cfg.dedup_minutes) STATE.dedupMinutes = Number(cfg.dedup_minutes) || 15;
+    if (cfg.attribution_hours) STATE.attributionHours = Number(cfg.attribution_hours) || 24;
+    if (cfg.smart_contact_by_stock !== undefined) STATE.smartContactByStock = Boolean(cfg.smart_contact_by_stock);
+
+    STATE.pointsContacts = payload.points_contacts || {};
+    STATE.msgTemplate = payload.msg_template || '';
     STATE.buttons = payload.buttons || {};
     STATE.models = payload.models || [];
 
+    applyLangUi106(STATE.lang, true);
     renderFilterControls105();
     applyFiltersAndRender103();
   }
@@ -333,7 +417,7 @@
       }
 
       if (qLow) {
-        var hay = [m.parent_sku, m.name_ru, m.name_ro, m.color, m.category, m.tags, m.desc_ru, m.desc_ro].join(' ').toLowerCase();
+        var hay = [m.parent_sku, m.name_ru, m.name_ro, m.category, m.gender, m.season, m.desc_ru, m.desc_ro].join(' ').toLowerCase();
         if (hay.indexOf(qLow) === -1) continue;
       }
       out.push(m);
@@ -346,6 +430,7 @@
     var fBase = STATE.fullscreenUrl || DEFAULT_FULL_URL, qArr = ['lang=' + encodeURIComponent(STATE.lang)];
     if (STATE.size) qArr.push('sz=' + encodeURIComponent(STATE.size));
     if (STATE.q) qArr.push('m=' + encodeURIComponent(STATE.q));
+    if (STATE.attributedGroup) qArr.push('src=' + encodeURIComponent(STATE.attributedGroup));
     document.getElementById('ost-full-btn').href = fBase + (fBase.indexOf('?') >= 0 ? '&' : '?') + qArr.join('&');
 
     var hasActive = Boolean(STATE.q || STATE.cat || STATE.tagFilter || STATE.size);
@@ -354,6 +439,7 @@
     if (hasActive) {
       var parts = [];
       if (STATE.size) parts.push(d.sizeLbl + ' ' + STATE.size);
+      if (STATE.tagFilter === 'SALE') parts.push(d.pillSale);
       if (STATE.cat) parts.push(STATE.cat);
       if (STATE.q) parts.push('«' + STATE.q + '»');
       document.getElementById('ost-reset-txt').textContent = parts.join(' • ') + ' (' + out.length + ')';
@@ -374,6 +460,14 @@
         .replace(/>/g, '&' + 'gt;')
         .replace(/"/g, '&' + 'quot;');
     }
+    if (op === 'SID') {
+      var curSid = safeStorage104('GET', 'ost_anon_sid');
+      if (!curSid) {
+        curSid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        safeStorage104('SET', 'ost_anon_sid', curSid);
+      }
+      return curSid;
+    }
     try {
       if (op === 'GET') return window.localStorage.getItem(key) || MEM_STORE[key] || '';
       if (op === 'SET') { MEM_STORE[key] = String(val || ''); window.localStorage.setItem(key, String(val || '')); return true; }
@@ -388,15 +482,28 @@
   // Глава 1, функция №05 из 06 в этой главе | Уникальный номер: 105
   function renderFilterControls105() {
     var d = I18N[STATE.lang] || I18N.ru;
-    var catSet = {}, szSet = {}, baseSizes = ['36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46'];
-    for (var b = 0; b < baseSizes.length; b++) szSet[baseSizes[b]] = false;
+    var catSet = {}, szCounts = {}, saleCnt = 0;
+    var baseSizes = ['36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46'];
+    for (var b = 0; b < baseSizes.length; b++) szCounts[baseSizes[b]] = 0;
 
     for (var i = 0; i < STATE.models.length; i++) {
       var m = STATE.models[i];
       if (m.category) catSet[m.category] = true;
+      if (m.old_price_lei > m.price_lei) saleCnt++;
+      if (STATE.cat && m.category !== STATE.cat) continue;
+      if (STATE.tagFilter === 'MEN' && m.gender !== 'Мужские') continue;
+      if (STATE.tagFilter === 'WOMEN' && m.gender !== 'Женские') continue;
+      if (STATE.tagFilter === 'WINTER' && m.season !== 'Зима') continue;
+      if (STATE.tagFilter === 'SUMMER' && m.season !== 'Лето') continue;
+      if (STATE.tagFilter === 'SALE' && !(m.old_price_lei > m.price_lei)) continue;
+
+      var seenSzInModel = {};
       for (var s = 0; s < m.sizes.length; s++) {
         var sz = String(m.sizes[s].size || '').trim();
-        if (sz && sz !== 'Универсальный' && m.sizes[s].stock > 0) szSet[sz] = true;
+        if (sz && sz !== 'Универсальный' && m.sizes[s].stock > 0 && !seenSzInModel[sz]) {
+          seenSzInModel[sz] = true;
+          szCounts[sz] = (szCounts[sz] || 0) + 1;
+        }
       }
     }
 
@@ -410,30 +517,32 @@
     catSel.innerHTML = catHtml;
 
     var pillsDef = [
-      { id: '', lbl: d.pillAll }, { id: 'MEN', lbl: d.pillMen }, { id: 'WOMEN', lbl: d.pillWomen },
-      { id: 'WINTER', lbl: d.pillWinter }, { id: 'SUMMER', lbl: d.pillSummer }, { id: 'SALE', lbl: d.pillSale }
+      { id: '', lbl: d.pillAll },
+      { id: 'SALE', lbl: d.pillSale + (saleCnt > 0 ? (' (' + saleCnt + ')') : ''), isSale: true },
+      { id: 'MEN', lbl: d.pillMen }, { id: 'WOMEN', lbl: d.pillWomen },
+      { id: 'WINTER', lbl: d.pillWinter }, { id: 'SUMMER', lbl: d.pillSummer }
     ];
     var pWrap = document.getElementById('ost-quick-pills');
     pWrap.innerHTML = '';
     pillsDef.forEach(function(p) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'ost-pill' + (STATE.tagFilter === p.id ? ' active' : '');
+      btn.className = 'ost-pill' + (p.isSale ? ' sale-pill' : '') + (STATE.tagFilter === p.id ? ' active' : '');
       btn.textContent = p.lbl;
-      btn.onclick = function() { STATE.tagFilter = p.id; renderFilterControls105(); applyFiltersAndRender103(); };
+      btn.onclick = function() { STATE.tagFilter = (STATE.tagFilter === p.id ? '' : p.id); renderFilterControls105(); applyFiltersAndRender103(); };
       pWrap.appendChild(btn);
     });
 
     var szWrap = document.getElementById('ost-size-chips');
     szWrap.innerHTML = '';
-    var allSzKeys = Object.keys(szSet).filter(function(k) { return szSet[k] || baseSizes.indexOf(k) !== -1; });
+    var allSzKeys = Object.keys(szCounts).filter(function(k) { return szCounts[k] > 0 || STATE.size === k; });
     allSzKeys.sort(function(a, b) { return (parseFloat(a) || 999) - (parseFloat(b) || 999); });
 
-    var makeChip = function(val, label) {
+    var makeChip = function(val, label, countVal) {
       var ch = document.createElement('button');
       ch.type = 'button';
       ch.className = 'ost-sz-chip' + (STATE.size === val ? ' active' : '');
-      ch.textContent = label;
+      ch.innerHTML = safeStorage104('ESC', label) + (countVal > 0 ? ('<span class="ost-sz-cnt">(' + countVal + ')</span>') : '');
       ch.onclick = function() {
         STATE.size = (STATE.size === val) ? '' : val;
         safeStorage104('SET', 'ost_size', STATE.size);
@@ -442,8 +551,8 @@
       };
       szWrap.appendChild(ch);
     };
-    makeChip('', d.allSizes);
-    for (var k = 0; k < allSzKeys.length; k++) makeChip(allSzKeys[k], allSzKeys[k]);
+    makeChip('', d.allSizes, 0);
+    for (var k = 0; k < allSzKeys.length; k++) makeChip(allSzKeys[k], allSzKeys[k], szCounts[allSzKeys[k]] || 0);
   }
   // Конец Глава 1, функция №05 из 06 в этой главе | Уникальный номер: 105C
 
@@ -460,6 +569,7 @@
     document.getElementById('ost-search-input').placeholder = d.searchPh;
     document.getElementById('ost-size-label').textContent = d.sizeLbl;
     document.getElementById('ost-reset-btn').textContent = d.resetBtn;
+    document.getElementById('ost-lb-hint').textContent = d.zoomHint;
     document.getElementById('ost-modal-sz-lbl').textContent = d.pickSz;
     document.getElementById('ost-inp-phone').placeholder = d.phPhone;
     document.getElementById('ost-inp-name').placeholder = d.phName;
@@ -471,6 +581,40 @@
     delivSel.innerHTML = [d.deliv1, d.deliv2, d.deliv3].map(function(opt) {
       return '<option value="' + safeStorage104('ESC', opt) + '">' + safeStorage104('ESC', opt) + '</option>';
     }).join('');
+
+    var maxAgeMs = Math.max(1, STATE.attributionHours || 24) * 3600000;
+    var rawAttr = safeStorage104('GET', 'ost_attr_json');
+    if (rawAttr) {
+      try {
+        var parsedA = JSON.parse(rawAttr);
+        if (parsedA && parsedA.grp && (Date.now() - Number(parsedA.ts || 0)) <= maxAgeMs) {
+          STATE.attributedGroup = String(parsedA.grp);
+        }
+      } catch (_ignoreAttr) {}
+    }
+
+    if (!applyLangUi106._syncBound) {
+      applyLangUi106._syncBound = true;
+      window.addEventListener('message', function(ev) {
+        var msg = ev && ev.data;
+        if (msg && msg.type === 'OST_ATTR_SYNC' && msg.group) {
+          var ts = Number(msg.ts || 0);
+          if (ts > 0 && (Date.now() - ts) <= maxAgeMs) {
+            STATE.attributedGroup = String(msg.group);
+            safeStorage104('SET', 'ost_attr_json', JSON.stringify({ grp: STATE.attributedGroup, ts: ts }));
+          }
+        }
+      });
+      if (!STATE.attributedGroup && String(window.location.hostname || '').indexOf('github.io') === -1) {
+        try {
+          var syncFrame = document.createElement('iframe');
+          var syncBase = (STATE.fullscreenUrl || DEFAULT_FULL_URL).replace(/\/?$/, '/');
+          syncFrame.src = syncBase + 'zoom.html?mode=sync';
+          syncFrame.style.cssText = 'width:0;height:0;border:0;position:absolute;visibility:hidden';
+          document.body.appendChild(syncFrame);
+        } catch (_ignoreSyncFrame) {}
+      }
+    }
 
     if (!skipRender) {
       renderFilterControls105();
@@ -485,422 +629,616 @@
   
   
   
-  // # HTML-ГЛАВА 2 | ВЫРОВНЕННАЯ МОБИЛЬНАЯ СЕТКА ПО 2 КАРТОЧКИ, МЕТКА 🔥1 НА ПОСЛЕДНИХ ПАРАХ, ОКНО ЗАКАЗА В ВИДИМОЙ ЗОНЕ И СТАРТ
-  // (Вставить сразу после маркера 106C из HTML-Главы 1, чтобы получился единый файл vitrina-site-widget.html / index.html)
-
-  // === PUBLIC API ===
+  
+  
+  
+  
+  <!-- # HTML-ГЛАВА 2 | КАРТОЧКИ (LAZY, СКИДКИ, ДЕФИЦИТ, 3 ПУНКТА ЭКСПЕРТИЗЫ RU/RO), ЛАЙТБОКС «ФОТО КРУПНО» (Т1027), ОКНО ЗАКАЗА (Т1028) И ПАКЕТНАЯ ОТПРАВКА СОБЫТИЙ -->
+  // === PUBLIC API (HTML-ГЛАВА 2) ===
 
   // Глава 2, функция №01 из 06 в этой главе | Уникальный номер: 201
-  function renderModelsGrid201(modelsList, optLimit) {
+  function renderModelsGrid201(list) {
     var grid = document.getElementById('ost-grid');
     var d = I18N[STATE.lang] || I18N.ru;
     grid.innerHTML = '';
 
-    if (!Array.isArray(modelsList) || modelsList.length === 0) {
+    if (!list || list.length === 0) {
       grid.innerHTML = '<div class="ost-empty">' + safeStorage104('ESC', d.empty) + '</div>';
       return;
     }
 
-    var maxShow = optLimit || 80;
-    var slice = modelsList.slice(0, maxShow);
-    var isCompactMobile = (window.innerWidth <= 680 && STATE.cols !== '1');
-    var ordBtnLbl = isCompactMobile
-      ? d.ordShort
-      : ((STATE.lang === 'ro') ? d.ordShort : (STATE.buttons.order || d.ordShort));
+    var ordBtnLabel = (STATE.lang === 'ru' && STATE.buttons.order) ? STATE.buttons.order : d.ordShort;
+    var zoomLabel = (STATE.lang === 'ru' && STATE.buttons.zoom) ? STATE.buttons.zoom : d.zoomBadge;
 
-    for (var i = 0; i < slice.length; i++) {
-      (function(m) {
-        var card = document.createElement('div');
-        card.className = 'ost-card';
+    var formatExpertiseHtml = function(rawText) {
+      var txt = String(rawText || '').trim();
+      if (!txt) return '';
+      var lines = txt.split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+      if (lines.length <= 1) {
+        lines = txt.split(/(?=[🔍💰📍])/).map(function(s) { return s.trim(); }).filter(Boolean);
+      }
+      var htmlArr = [];
+      for (var li = 0; li < Math.min(lines.length, 4); li++) {
+        htmlArr.push('<div class="ost-exp-line">' + safeStorage104('ESC', lines[li]) + '</div>');
+      }
+      return htmlArr.join('');
+    };
 
-        var titleTxt = (STATE.lang === 'ro' && m.name_ro) ? m.name_ro : (m.name_ru || m.parent_sku);
-        var descTxt = (STATE.lang === 'ro' && m.desc_ro) ? m.desc_ro : (m.desc_ru || '');
-        var matchedSzObj = null;
-        if (STATE.size) {
-          for (var z = 0; z < m.sizes.length; z++) {
-            if (String(m.sizes[z].size) === STATE.size) { matchedSzObj = m.sizes[z]; break; }
-          }
+    var frag = document.createDocumentFragment();
+    list.forEach(function(m) {
+      var card = document.createElement('div');
+      card.className = 'ost-card';
+
+      var imgWrap = document.createElement('div');
+      imgWrap.className = 'ost-img-wrap';
+      var phUrl = (m.photos && m.photos.length ? m.photos[0] : m.photo_url) || '';
+      if (phUrl) {
+        var img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.src = phUrl;
+        img.alt = (STATE.lang === 'ro' ? m.name_ro : m.name_ru) || m.parent_sku;
+        imgWrap.appendChild(img);
+
+        var zHint = document.createElement('div');
+        zHint.className = 'ost-zoom-hint';
+        zHint.textContent = zoomLabel + (m.photos && m.photos.length > 1 ? (' • 1/' + m.photos.length) : '');
+        imgWrap.appendChild(zHint);
+      } else {
+        var np = document.createElement('div');
+        np.className = 'ost-no-photo';
+        np.innerText = d.noPhoto;
+        imgWrap.appendChild(np);
+      }
+
+      if (m.old_price_lei > m.price_lei) {
+        var pct = m.discount_pct || Math.round((1 - m.price_lei / m.old_price_lei) * 100);
+        var saleTag = document.createElement('div');
+        saleTag.className = 'ost-sale-tag';
+        saleTag.textContent = '-' + pct + '% ' + (m.badge || '');
+        imgWrap.appendChild(saleTag);
+      } else if (m.badge) {
+        var bTag = document.createElement('div');
+        bTag.className = 'ost-sale-tag';
+        bTag.style.background = '#0284c7';
+        bTag.textContent = m.badge;
+        imgWrap.appendChild(bTag);
+      }
+
+      var shBtn = document.createElement('button');
+      shBtn.type = 'button';
+      shBtn.className = 'ost-share-btn';
+      shBtn.title = 'Поделиться';
+      shBtn.textContent = '📤';
+      shBtn.onclick = function(ev) {
+        ev.stopPropagation();
+        shareModelLink205(m);
+      };
+      imgWrap.appendChild(shBtn);
+
+      imgWrap.onclick = function(ev) {
+        STATE.lastTapY = ev.clientY || 0;
+        if (phUrl) openPhotoLightbox204(m, 0);
+        else openOrderModal202(m, null, true);
+      };
+      card.appendChild(imgWrap);
+
+      var body = document.createElement('div');
+      body.className = 'ost-body';
+
+      var titleEl = document.createElement('div');
+      titleEl.className = 'ost-title';
+      titleEl.textContent = (STATE.lang === 'ro' ? (m.name_ro || m.name_ru) : m.name_ru) || m.parent_sku;
+      body.appendChild(titleEl);
+
+      var descText = STATE.lang === 'ro' ? (m.desc_ro || m.desc_ru) : (m.desc_ru || m.desc_ro);
+      if (descText) {
+        var expBox = document.createElement('div');
+        expBox.className = 'ost-exp-box';
+        expBox.innerHTML = formatExpertiseHtml(descText);
+        body.appendChild(expBox);
+      }
+
+      var szWrap = document.createElement('div');
+      szWrap.className = 'ost-card-sizes';
+      (m.sizes || []).forEach(function(szObj) {
+        var sp = document.createElement('span');
+        var isHi = STATE.size && String(szObj.size) === String(STATE.size);
+        var isLast = (szObj.stock === 1 || szObj.last_pair);
+        sp.className = 'ost-mini-sz' + (isLast ? ' last1' : '') + (isHi ? ' hi' : '');
+        sp.title = isLast ? d.lastOne : (d.inStockLbl + ': ' + szObj.stock);
+        sp.innerHTML = safeStorage104('ESC', szObj.size) + (isLast ? '<span class="ost-fire">🔥1</span>' : '');
+        sp.onclick = function(ev) {
+          ev.stopPropagation();
+          openOrderModal202(m, szObj, true);
+        };
+        szWrap.appendChild(sp);
+      });
+      body.appendChild(szWrap);
+
+      var pRow = document.createElement('div');
+      pRow.className = 'ost-price-row';
+      var pMain = document.createElement('span');
+      pMain.className = 'ost-price';
+      pMain.textContent = m.price_lei + ' ' + STATE.currency;
+      pRow.appendChild(pMain);
+      if (m.old_price_lei > m.price_lei) {
+        var pOld = document.createElement('span');
+        pOld.className = 'ost-old-price';
+        pOld.textContent = m.old_price_lei + ' ' + STATE.currency;
+        pRow.appendChild(pOld);
+      }
+      body.appendChild(pRow);
+
+      var ordBtn = document.createElement('button');
+      ordBtn.type = 'button';
+      ordBtn.className = 'ost-ord-btn';
+      ordBtn.textContent = ordBtnLabel;
+      ordBtn.onclick = function(ev) {
+        STATE.lastTapY = ev.clientY || 0;
+        openOrderModal202(m, null, true);
+      };
+      body.appendChild(ordBtn);
+
+      card.appendChild(body);
+      frag.appendChild(card);
+    });
+
+    grid.appendChild(frag);
+
+    if (STATE.deepOpenSku) {
+      var targetCode = STATE.deepOpenSku;
+      STATE.deepOpenSku = '';
+      for (var k = 0; k < list.length; k++) {
+        if (list[k].parent_sku === targetCode) {
+          if (list[k].photo_url || (list[k].photos && list[k].photos.length)) openPhotoLightbox204(list[k], 0);
+          else openOrderModal202(list[k], null, false);
+          break;
         }
-        var showPrice = matchedSzObj ? matchedSzObj.price_lei : m.price_lei;
-        var showOld = matchedSzObj ? matchedSzObj.old_price_lei : m.old_price_lei;
-
-        var imgWrap = document.createElement('div');
-        imgWrap.className = 'ost-img-wrap';
-        imgWrap.onclick = function(ev) { openOrderModal202(m, STATE.size, ev); };
-
-        if (m.has_photo && m.photo_url) {
-          var img = document.createElement('img');
-          img.loading = 'lazy';
-          img.alt = titleTxt;
-          img.src = m.photo_url;
-          img.onerror = function() {
-            imgWrap.innerHTML = '<div class="ost-no-photo">📷<br>' + safeStorage104('ESC', d.noPhoto).replace('\n', '<br>') + '</div>';
-          };
-          imgWrap.appendChild(img);
-        } else {
-          imgWrap.innerHTML = '<div class="ost-no-photo">📷<br>' + safeStorage104('ESC', d.noPhoto).replace('\n', '<br>') + '</div>';
-        }
-
-        if (showOld > showPrice && showPrice > 0) {
-          var pct = Math.max(1, Math.round((1 - showPrice / showOld) * 100));
-          var saleBadge = document.createElement('span');
-          saleBadge.className = 'ost-sale-tag';
-          saleBadge.textContent = '-' + pct + '%';
-          imgWrap.appendChild(saleBadge);
-        }
-
-        var shBtn = document.createElement('button');
-        shBtn.type = 'button';
-        shBtn.className = 'ost-share-btn';
-        shBtn.title = 'Поделиться';
-        shBtn.textContent = '🔗';
-        shBtn.onclick = function(ev) { shareModelLink204(m, ev); };
-        imgWrap.appendChild(shBtn);
-
-        var body = document.createElement('div');
-        body.className = 'ost-body';
-
-        var tEl = document.createElement('div');
-        tEl.className = 'ost-title';
-        tEl.textContent = titleTxt;
-        body.appendChild(tEl);
-
-        if (descTxt) {
-          var dEl = document.createElement('div');
-          dEl.className = 'ost-desc';
-          dEl.textContent = descTxt;
-          body.appendChild(dEl);
-        }
-
-        var szRow = document.createElement('div');
-        szRow.className = 'ost-card-sizes';
-        for (var s = 0; s < m.sizes.length; s++) {
-          (function(szIt) {
-            if (szIt.stock <= 0) return;
-            var isLastOne = (szIt.stock === 1);
-            var isSelSz = Boolean(STATE.size && String(szIt.size) === STATE.size);
-            var sp = document.createElement('span');
-            sp.className = 'ost-mini-sz' + (isLastOne ? ' last1' : '') + (isSelSz ? ' hi' : '');
-            if (isLastOne) {
-              sp.title = d.lastOne;
-              sp.innerHTML = safeStorage104('ESC', szIt.size) + '<span class="ost-fire">🔥1</span>';
-            } else {
-              sp.textContent = szIt.size;
-            }
-            sp.onclick = function(ev) { openOrderModal202(m, String(szIt.size), ev); };
-            szRow.appendChild(sp);
-          })(m.sizes[s]);
-        }
-        body.appendChild(szRow);
-
-        var prRow = document.createElement('div');
-        prRow.className = 'ost-price-row';
-        prRow.innerHTML = '<span class="ost-price">' + safeStorage104('ESC', showPrice) + ' ' + safeStorage104('ESC', STATE.currency) + '</span>' +
-          ((showOld > showPrice) ? ('<span class="ost-old-price">' + safeStorage104('ESC', showOld) + ' ' + safeStorage104('ESC', STATE.currency) + '</span>') : '');
-        body.appendChild(prRow);
-
-        var ordBtn = document.createElement('button');
-        ordBtn.type = 'button';
-        ordBtn.className = 'ost-ord-btn';
-        ordBtn.textContent = ordBtnLbl;
-        ordBtn.onclick = function(ev) { openOrderModal202(m, STATE.size, ev); };
-        body.appendChild(ordBtn);
-
-        card.appendChild(imgWrap);
-        card.appendChild(body);
-        grid.appendChild(card);
-      })(slice[i]);
-    }
-
-    if (modelsList.length > maxShow) {
-      var moreWrap = document.createElement('div');
-      moreWrap.className = 'ost-empty';
-      moreWrap.style.padding = '14px';
-      var moreBtn = document.createElement('button');
-      moreBtn.type = 'button';
-      moreBtn.className = 'ost-ord-btn';
-      moreBtn.style.maxWidth = '280px';
-      moreBtn.textContent = (STATE.lang === 'ro' ? 'Arată mai multe (' : 'Показать ещё (') + (modelsList.length - maxShow) + ')';
-      moreBtn.onclick = function() { renderModelsGrid201(modelsList, maxShow + 80); };
-      moreWrap.appendChild(moreBtn);
-      grid.appendChild(moreWrap);
+      }
     }
   }
   // Конец Глава 2, функция №01 из 06 в этой главе | Уникальный номер: 201C
 
   // Глава 2, функция №02 из 06 в этой главе | Уникальный номер: 202
-  function openOrderModal202(modelObj, preselectedSize, tapEv) {
-    if (!modelObj || !Array.isArray(modelObj.sizes) || modelObj.sizes.length === 0) return;
-    STATE.activeModel = modelObj;
-    STATE.lastTapY = (tapEv && typeof tapEv.clientY === 'number') ? tapEv.clientY : 0;
+  function openOrderModal202(model, preselectedSizeObj, shouldTrackBtn) {
+    if (!model) return;
+    STATE.activeModel = model;
+    var sizes = model.sizes || [];
+    var picked = preselectedSizeObj || null;
+    if (!picked && STATE.size) {
+      for (var i = 0; i < sizes.length; i++) {
+        if (String(sizes[i].size) === String(STATE.size)) { picked = sizes[i]; break; }
+      }
+    }
+    if (!picked && sizes.length > 0) picked = sizes[0];
+    STATE.activeSizeObj = picked;
+
+    if (shouldTrackBtn) {
+      trackAndFlushEvents206('TRACK', { type: 'WEB_ORDER_BTN', sku: model.parent_sku, src: 'SITE' });
+    }
 
     var d = I18N[STATE.lang] || I18N.ru;
-    var titleTxt = (STATE.lang === 'ro' && modelObj.name_ro) ? modelObj.name_ro : (modelObj.name_ru || modelObj.parent_sku);
+    var titleTxt = (STATE.lang === 'ro' ? (model.name_ro || model.name_ru) : model.name_ru) || model.parent_sku;
     document.getElementById('ost-modal-title').textContent = titleTxt;
+    document.getElementById('ost-modal-sku').textContent = d.artLbl + model.parent_sku;
 
-    var qtyInp = document.getElementById('ost-inp-qty');
-    qtyInp.value = '1';
-    qtyInp.oninput = function() { renderDirectMessengerLinks206(null); };
+    var expEl = document.getElementById('ost-modal-exp');
+    var descTxt = STATE.lang === 'ro' ? (model.desc_ro || model.desc_ru) : (model.desc_ru || model.desc_ro);
+    if (descTxt) {
+      var lines = String(descTxt).split(/\r?\n/).map(function(s) { return s.trim(); }).filter(Boolean);
+      if (lines.length <= 1) lines = String(descTxt).split(/(?=[🔍💰📍])/).map(function(s) { return s.trim(); }).filter(Boolean);
+      expEl.innerHTML = lines.map(function(l) { return '<div class="ost-exp-line">' + safeStorage104('ESC', l) + '</div>'; }).join('');
+      expEl.style.display = 'flex';
+    } else {
+      expEl.style.display = 'none';
+    }
 
-    var resBox = document.getElementById('ost-order-result');
-    resBox.style.display = 'none';
-    resBox.textContent = '';
-
+    var qtyInput = document.getElementById('ost-inp-qty');
+    qtyInput.value = '1';
+    document.getElementById('ost-order-result').style.display = 'none';
     var subBtn = document.getElementById('ost-submit-btn');
     subBtn.disabled = false;
     subBtn.textContent = d.submitOrd;
 
-    var chosen = null;
-    var wantSz = String(preselectedSize || STATE.size || '').trim();
-    for (var i = 0; i < modelObj.sizes.length; i++) {
-      if (modelObj.sizes[i].stock <= 0) continue;
-      if (!chosen) chosen = modelObj.sizes[i];
-      if (wantSz && String(modelObj.sizes[i].size) === wantSz) {
-        chosen = modelObj.sizes[i];
-        break;
-      }
-    }
-    if (!chosen) chosen = modelObj.sizes[0];
+    var refreshModalPricingAndLinks = function() {
+      var sz = STATE.activeSizeObj || { size: 'Универсальный', price_lei: model.price_lei, stock: 1, contact_key: model.author_key };
+      var maxQ = Math.max(1, Math.min(20, Number(sz.stock) || 1));
+      qtyInput.max = String(maxQ);
+      var qVal = Math.max(1, Math.min(maxQ, parseInt(qtyInput.value || '1', 10) || 1));
+      qtyInput.value = String(qVal);
+      var unitP = Number(sz.price_lei || model.price_lei || 0);
+      var sumP = Math.round(unitP * qVal * 100) / 100;
+      var priceStr = (qVal > 1 ? (qVal + ' × ' + unitP + ' = ' + sumP) : String(unitP)) + ' ' + STATE.currency;
+      if (sz.stock === 1 || sz.last_pair) priceStr += '  • 🔥 ' + d.lastOne;
+      document.getElementById('ost-modal-price').textContent = priceStr;
 
-    var szBox = document.getElementById('ost-modal-sizes');
-    szBox.innerHTML = '';
-    for (var s = 0; s < modelObj.sizes.length; s++) {
-      (function(szIt) {
-        if (szIt.stock <= 0) return;
-        var isLastOne = (szIt.stock === 1);
+      var szBox = document.getElementById('ost-modal-sizes');
+      szBox.innerHTML = '';
+      sizes.forEach(function(sItem) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'ost-sz-chip' + (isLastOne ? ' last1' : '');
-        b.setAttribute('data-sku', szIt.sku);
-        b.setAttribute('data-last1', isLastOne ? '1' : '0');
-        if (isLastOne) {
-          b.title = d.lastOne;
-          b.innerHTML = safeStorage104('ESC', szIt.size) + '<span class="ost-fire">🔥1</span>';
-        } else {
-          b.textContent = szIt.size;
-        }
-        b.onclick = function() { selectModalSize205(szIt); };
+        var act = (STATE.activeSizeObj && STATE.activeSizeObj.size === sItem.size);
+        var last1 = (sItem.stock === 1 || sItem.last_pair);
+        b.className = 'ost-sz-chip' + (last1 ? ' last1' : '') + (act ? ' active' : '');
+        b.innerHTML = safeStorage104('ESC', sItem.size) + (last1 ? '<span class="ost-fire">🔥1</span>' : '');
+        b.onclick = function() {
+          STATE.activeSizeObj = sItem;
+          refreshModalPricingAndLinks();
+        };
         szBox.appendChild(b);
-      })(modelObj.sizes[s]);
+      });
+
+      renderDirectContactButtons202_(model, sz, qVal, '');
+    };
+
+    qtyInput.oninput = refreshModalPricingAndLinks;
+    refreshModalPricingAndLinks();
+
+    document.getElementById('ost-lb-backdrop').style.display = 'none';
+    var mBg = document.getElementById('ost-modal-backdrop');
+    mBg.style.display = 'flex';
+    try { mBg.scrollTop = 0; } catch (_eS) {}
+  }
+
+  function renderDirectContactButtons202_(model, szObj, qty, orderId) {
+    var box = document.getElementById('ost-direct-box');
+    box.innerHTML = '';
+    var pts = STATE.pointsContacts || {};
+    var cKey = (STATE.smartContactByStock && szObj && szObj.contact_key) ? szObj.contact_key : (model.author_key || 'DEFAULT');
+    var contact = pts[cKey] || pts.DEFAULT || { name: 'Магазин', phone: '+37368999666', tg_user: 'Emergencimd' };
+
+    var titleName = (STATE.lang === 'ro' ? (model.name_ro || model.name_ru) : model.name_ru) || model.parent_sku;
+    var unitP = Number((szObj && szObj.price_lei) || model.price_lei || 0);
+    var tmpl = STATE.msgTemplate || 'Здравствуйте! Хочу отложить: {name} | Размер: {size} | Цена: {price} {cur} (Арт.: {sku}, заявка №{order}). Есть в наличии?';
+    var fillMsg = tmpl
+      .split('{name}').join(titleName)
+      .split('{size}').join((szObj && szObj.size) || 'Универсальный')
+      .split('{price}').join(String(Math.round(unitP * qty * 100) / 100))
+      .split('{cur}').join(STATE.currency)
+      .split('{sku}').join(model.parent_sku)
+      .split('{order}').join(orderId || 'сайт');
+
+    var digits = String(contact.phone || '').replace(/[^\d]/g, '');
+    if (digits.length === 9 && digits.charAt(0) === '0') digits = '373' + digits.substring(1);
+    else if (digits.length === 8) digits = '373' + digits;
+
+    var tgUser = String(contact.tg_user || '').replace(/^@/, '').trim();
+    var ptSuffix = (contact.name && contact.name !== 'Магазин') ? (' (' + contact.name + ')') : '';
+
+    var links = [];
+    if (digits) {
+      var vUrl = STATE.execUrl + (STATE.execUrl.indexOf('?') === -1 ? '?' : '&') +
+        'action=viber_chat&phone=%2B' + digits + '&text=' + encodeURIComponent(fillMsg);
+      links.push({ cls: 'ost-viber', lbl: (STATE.buttons.viber || '🟣 Написать в Viber') + ptSuffix, href: vUrl });
+      links.push({ cls: 'ost-wa', lbl: (STATE.buttons.whatsapp || '🟢 Написать в WhatsApp') + ptSuffix, href: 'https://wa.me/' + digits + '?text=' + encodeURIComponent(fillMsg) });
+    }
+    if (tgUser) {
+      links.push({ cls: 'ost-tg', lbl: (STATE.buttons.telegram || '✈️ Написать в Telegram') + ptSuffix, href: 'https://t.me/' + encodeURIComponent(tgUser) + '?text=' + encodeURIComponent(fillMsg) });
+    } else if (STATE.botUsername) {
+      links.push({ cls: 'ost-tg', lbl: (STATE.buttons.telegram || '✈️ Заказать в Telegram-боте'), href: 'https://t.me/' + encodeURIComponent(STATE.botUsername) + '?start=buy_' + encodeURIComponent(model.parent_sku) });
     }
 
-    selectModalSize205(chosen);
-
-    var modalBg = document.getElementById('ost-modal-backdrop');
-    var modalCard = document.getElementById('ost-modal-card');
-    if (window.self !== window.top && window.innerHeight > 1050 && STATE.lastTapY > 0) {
-      var topOffset = Math.max(10, Math.min(window.innerHeight - 480, Math.round(STATE.lastTapY - 130)));
-      modalCard.style.margin = topOffset + 'px 0 auto 0';
-    } else {
-      modalCard.style.margin = 'auto 0';
-    }
-
-    modalBg.style.display = 'flex';
-    modalBg.scrollTop = 0;
-    setTimeout(function() {
-      try { modalCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_scErr) {}
-    }, 40);
+    links.forEach(function(item) {
+      var a = document.createElement('a');
+      a.className = 'ost-m-lnk ' + item.cls;
+      a.href = item.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = item.lbl;
+      box.appendChild(a);
+    });
   }
   // Конец Глава 2, функция №02 из 06 в этой главе | Уникальный номер: 202C
 
   // Глава 2, функция №03 из 06 в этой главе | Уникальный номер: 203
   async function submitShopOrder203(ev) {
-    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
-    if (!STATE.activeModel || !STATE.activeSizeObj) return;
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (STATE.submittingOrder || !STATE.activeModel) return;
 
     var d = I18N[STATE.lang] || I18N.ru;
-    var phoneRaw = String(document.getElementById('ost-inp-phone').value || '').trim();
-    var phoneDigits = phoneRaw.replace(/\D/g, '');
-    if (phoneDigits.length < 8) {
-      renderDirectMessengerLinks206(null, STATE.lang === 'ro' ? 'Introduceți numărul de telefon (min. 8 cifre)' : 'Введите корректный номер телефона (мин. 8 цифр)');
-      document.getElementById('ost-inp-phone').focus();
+    var rawPhone = String(document.getElementById('ost-inp-phone').value || '').trim();
+    var digits = rawPhone.replace(/[^\d]/g, '');
+    if (digits.length === 9 && digits.charAt(0) === '0') digits = '373' + digits.substring(1);
+    else if (digits.length === 8 && (digits.charAt(0) === '6' || digits.charAt(0) === '7')) digits = '373' + digits;
+    if (digits.length < 8) {
+      trackAndFlushEvents206('TOAST', STATE.lang === 'ro' ? 'Introduceți un număr valid (min. 8 cifre)' : 'Введите корректный номер телефона (мин. 8 цифр)');
       return;
     }
 
+    var normPhone = '+' + digits;
     var cliName = String(document.getElementById('ost-inp-name').value || '').trim();
-    var maxAllowed = Math.min(20, Math.max(1, STATE.activeSizeObj.stock || 1));
-    var qtyVal = Math.min(maxAllowed, Math.max(1, parseInt(document.getElementById('ost-inp-qty').value || '1', 10) || 1));
-    var delivVal = String(document.getElementById('ost-inp-deliv').value || d.deliv1).trim();
-    var noteVal = String(document.getElementById('ost-inp-note').value || '').trim();
+    var deliv = String(document.getElementById('ost-inp-deliv').value || '').trim();
+    var note = String(document.getElementById('ost-inp-note').value || '').trim();
+    var qty = Math.max(1, parseInt(document.getElementById('ost-inp-qty').value || '1', 10) || 1);
 
-    safeStorage104('SET', 'ost_cli_phone', phoneRaw);
-    safeStorage104('SET', 'ost_cli_name', cliName);
+    safeStorage104('SET', 'ost_cli_phone', normPhone);
+    if (cliName) safeStorage104('SET', 'ost_cli_name', cliName);
 
+    var m = STATE.activeModel;
+    var sz = STATE.activeSizeObj || (m.sizes && m.sizes[0]) || { sku: '', size: 'Универсальный', price_lei: m.price_lei };
     var subBtn = document.getElementById('ost-submit-btn');
+    var resBox = document.getElementById('ost-order-result');
+
+    STATE.submittingOrder = true;
     subBtn.disabled = true;
     subBtn.textContent = d.sending;
 
-    var srcHost = (window.self === window.top && String(window.location.hostname || '').indexOf('github.io') !== -1)
-      ? 'Витрина Fullscreen'
-      : 'Google Сайт';
+    try {
+      var orderPayload = {
+        action: 'create_shop_order',
+        source: 'Сайт',
+        attributed_group: STATE.attributedGroup || '',
+        channel: 'Web',
+        parent_sku: m.parent_sku,
+        sku: sz.sku || '',
+        item_name: (STATE.lang === 'ro' ? (m.name_ro || m.name_ru) : m.name_ru) || m.parent_sku,
+        size: sz.size || 'Универсальный',
+        qty: qty,
+        price_lei: sz.price_lei || m.price_lei || 0,
+        author: m.author || 'Магазин',
+        phone: normPhone,
+        client_name: cliName || 'Покупатель сайта',
+        comment: [deliv, note].filter(Boolean).join(' | ')
+      };
 
-    var reqPayload = {
-      action: 'create_shop_order',
-      source: srcHost,
-      sku: STATE.activeSizeObj.sku,
-      parent_sku: STATE.activeModel.parent_sku,
-      size: STATE.activeSizeObj.size,
-      qty: qtyVal,
-      phone: phoneRaw,
-      client_name: cliName,
-      delivery_mode: delivVal,
-      comment: noteVal
-    };
-
-    var resData = null;
-    for (var att = 0; att < 3; att++) {
-      try {
-        var resp = await fetch(STATE.execUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(reqPayload),
-          credentials: 'omit'
-        });
-        resData = await resp.json();
-        if (resData && resData.lock_busy && att < 2) {
-          await new Promise(function(r) { setTimeout(r, 1800); });
-          continue;
-        }
-        break;
-      } catch (_postErr) {
-        if (att < 2) await new Promise(function(r) { setTimeout(r, 1400); });
+      var resp = await fetch(STATE.execUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(orderPayload),
+        credentials: 'omit'
+      });
+      var ans = await resp.json();
+      if (ans && ans.ok) {
+        resBox.textContent = d.ordSaved.replace('{id}', ans.order_id || 'OK');
+        resBox.style.display = 'block';
+        renderDirectContactButtons202_(m, sz, qty, ans.order_id || '');
+        subBtn.textContent = '✓ ' + (ans.order_id || 'OK');
+      } else {
+        subBtn.disabled = false;
+        subBtn.textContent = d.submitOrd;
+        trackAndFlushEvents206('TOAST', (ans && ans.error) ? ans.error : 'Ошибка отправки, попробуйте кнопку мессенджера ниже.');
       }
-    }
-
-    subBtn.disabled = false;
-    subBtn.textContent = d.submitOrd;
-
-    var resBox = document.getElementById('ost-order-result');
-    if (resData && resData.ok) {
-      resBox.style.display = 'block';
-      resBox.textContent = d.ordSaved.replace('{id}', String(resData.order_id || ''));
-      if (resData.seller_links) renderDirectMessengerLinks206(resData.seller_links);
-    } else {
-      var errTxt = (resData && resData.error) ? resData.error : 'Не удалось сохранить заявку — напишите напрямую по кнопкам ниже.';
-      renderDirectMessengerLinks206(null, errTxt);
+    } catch (_errOrd) {
+      subBtn.disabled = false;
+      subBtn.textContent = d.submitOrd;
+      trackAndFlushEvents206('TOAST', 'Связь нестабильна — нажмите кнопку Viber / WhatsApp / Telegram ниже.');
+    } finally {
+      STATE.submittingOrder = false;
     }
   }
   // Конец Глава 2, функция №03 из 06 в этой главе | Уникальный номер: 203C
 
-  // === PRIVATE CORE ===
+  // === PRIVATE CORE (HTML-ГЛАВА 2) ===
 
   // Глава 2, функция №04 из 06 в этой главе | Уникальный номер: 204
-  function shareModelLink204(modelObj, ev) {
-    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
-    if (!modelObj) return;
-    var d = I18N[STATE.lang] || I18N.ru;
-    var base = STATE.siteUrl || STATE.fullscreenUrl || String(window.location.href || '').split('?')[0];
-    var sep = base.indexOf('?') >= 0 ? '&' : '?';
-    var url = base + sep + 'm=' + encodeURIComponent(modelObj.parent_sku) +
-      (STATE.size ? ('&sz=' + encodeURIComponent(STATE.size)) : '') + '&lang=' + STATE.lang;
-    var titleTxt = (STATE.lang === 'ro' && modelObj.name_ro) ? modelObj.name_ro : (modelObj.name_ru || modelObj.parent_sku);
-    var shareLine = titleTxt + ' — ' + modelObj.price_lei + ' ' + STATE.currency + '\n' + url;
+  function openPhotoLightbox204(model, startIdx) {
+    if (!model) return;
+    var photos = (Array.isArray(model.photos) && model.photos.length) ? model.photos.slice() : (model.photo_url ? [model.photo_url] : []);
+    if (!photos.length) { openOrderModal202(model, null, true); return; }
 
-    var copyFallback = function(txt) {
-      var ta = document.createElement('textarea');
-      ta.value = txt;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (_ignore) {}
-      document.body.removeChild(ta);
-      renderDirectMessengerLinks206('TOAST_ONLY', d.copied);
+    STATE.activeModel = model;
+    STATE.lbPhotos = photos;
+    STATE.lbIdx = Math.max(0, Math.min(photos.length - 1, Number(startIdx) || 0));
+    STATE.lbZoom = 1;
+
+    trackAndFlushEvents206('TRACK', { type: 'WEB_PHOTO', sku: model.parent_sku, src: 'SITE' });
+
+    var d = I18N[STATE.lang] || I18N.ru;
+    var lbBg = document.getElementById('ost-lb-backdrop');
+    var lbImg = document.getElementById('ost-lb-img');
+    var prevBtn = document.getElementById('ost-lb-prev');
+    var nextBtn = document.getElementById('ost-lb-next');
+    var zoomBtn = document.getElementById('ost-lb-zoom-btn');
+
+    var applyTransform = function(tx, ty) {
+      var x = tx || 0, y = ty || 0;
+      lbImg.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + STATE.lbZoom + ')';
+      zoomBtn.textContent = STATE.lbZoom > 1.05 ? '🔍 1×' : '🔍 2×';
     };
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(shareLine).then(function() {
-        renderDirectMessengerLinks206('TOAST_ONLY', d.copied);
-      }).catch(function() { copyFallback(shareLine); });
-    } else {
-      copyFallback(shareLine);
-    }
+    var showSlide = function(idx) {
+      STATE.lbIdx = (idx + photos.length) % photos.length;
+      STATE.lbZoom = 1;
+      panX = 0; panY = 0;
+      applyTransform(0, 0);
+      lbImg.src = photos[STATE.lbIdx];
+      document.getElementById('ost-lb-counter').textContent = photos.length > 1 ? ((STATE.lbIdx + 1) + ' / ' + photos.length) : '';
+      prevBtn.style.display = photos.length > 1 ? 'block' : 'none';
+      nextBtn.style.display = photos.length > 1 ? 'block' : 'none';
+      if (photos.length > 1) {
+        var preload = new Image();
+        preload.src = photos[(STATE.lbIdx + 1) % photos.length];
+      }
+    };
+
+    var titleTxt = (STATE.lang === 'ro' ? (model.name_ro || model.name_ru) : model.name_ru) || model.parent_sku;
+    document.getElementById('ost-lb-title').textContent = titleTxt;
+    var pHtml = model.price_lei + ' ' + STATE.currency;
+    if (model.old_price_lei > model.price_lei) pHtml += '  (было ' + model.old_price_lei + ')';
+    document.getElementById('ost-lb-price').textContent = pHtml;
+
+    var lbSzWrap = document.getElementById('ost-lb-sizes');
+    lbSzWrap.innerHTML = '';
+    (model.sizes || []).forEach(function(szObj) {
+      var sp = document.createElement('button');
+      sp.type = 'button';
+      var isLast = (szObj.stock === 1 || szObj.last_pair);
+      sp.className = 'ost-mini-sz' + (isLast ? ' last1' : '');
+      sp.style.padding = '5px 9px';
+      sp.style.fontSize = '12.5px';
+      sp.innerHTML = safeStorage104('ESC', szObj.size) + (isLast ? '<span class="ost-fire">🔥1</span>' : '');
+      sp.onclick = function() { openOrderModal202(model, szObj, true); };
+      lbSzWrap.appendChild(sp);
+    });
+
+    var ordLbl = (STATE.lang === 'ru' && STATE.buttons.order) ? STATE.buttons.order : d.ordShort;
+    var lbOrdBtn = document.getElementById('ost-lb-order-btn');
+    lbOrdBtn.textContent = ordLbl;
+    lbOrdBtn.onclick = function() { openOrderModal202(model, null, true); };
+
+    document.getElementById('ost-lb-close').onclick = function() { lbBg.style.display = 'none'; };
+    document.getElementById('ost-lb-share').onclick = function() { shareModelLink205(model); };
+    prevBtn.onclick = function(e) { e.stopPropagation(); showSlide(STATE.lbIdx - 1); };
+    nextBtn.onclick = function(e) { e.stopPropagation(); showSlide(STATE.lbIdx + 1); };
+
+    var panX = 0, panY = 0, startX = 0, startY = 0, pinchDist0 = 0, pinchZoom0 = 1, lastTapTs = 0;
+    zoomBtn.onclick = function() {
+      STATE.lbZoom = STATE.lbZoom > 1.05 ? 1 : 2.2;
+      panX = 0; panY = 0;
+      applyTransform(0, 0);
+    };
+
+    var stage = document.getElementById('ost-lb-stage');
+    stage.onwheel = function(ev) {
+      ev.preventDefault();
+      var nextZ = STATE.lbZoom + (ev.deltaY < 0 ? 0.35 : -0.35);
+      STATE.lbZoom = Math.max(1, Math.min(4, Math.round(nextZ * 100) / 100));
+      if (STATE.lbZoom <= 1.02) { panX = 0; panY = 0; }
+      applyTransform(panX, panY);
+    };
+
+    stage.ontouchstart = function(ev) {
+      if (ev.touches.length === 2) {
+        var dx = ev.touches[0].clientX - ev.touches[1].clientX;
+        var dy = ev.touches[0].clientY - ev.touches[1].clientY;
+        pinchDist0 = Math.hypot(dx, dy) || 1;
+        pinchZoom0 = STATE.lbZoom;
+      } else if (ev.touches.length === 1) {
+        var nowT = Date.now();
+        if (nowT - lastTapTs < 280) {
+          STATE.lbZoom = STATE.lbZoom > 1.05 ? 1 : 2.3;
+          panX = 0; panY = 0;
+          applyTransform(0, 0);
+          lastTapTs = 0;
+          return;
+        }
+        lastTapTs = nowT;
+        startX = ev.touches[0].clientX - panX;
+        startY = ev.touches[0].clientY - panY;
+      }
+    };
+    stage.ontouchmove = function(ev) {
+      if (ev.touches.length === 2 && pinchDist0 > 0) {
+        ev.preventDefault();
+        var dx = ev.touches[0].clientX - ev.touches[1].clientX;
+        var dy = ev.touches[0].clientY - ev.touches[1].clientY;
+        STATE.lbZoom = Math.max(1, Math.min(4, pinchZoom0 * ((Math.hypot(dx, dy) || 1) / pinchDist0)));
+        applyTransform(panX, panY);
+      } else if (ev.touches.length === 1 && STATE.lbZoom > 1.05) {
+        ev.preventDefault();
+        panX = Math.max(-240, Math.min(240, ev.touches[0].clientX - startX));
+        panY = Math.max(-240, Math.min(240, ev.touches[0].clientY - startY));
+        applyTransform(panX, panY);
+      }
+    };
+    stage.ontouchend = function(ev) {
+      if (STATE.lbZoom <= 1.05 && photos.length > 1 && ev.changedTouches && ev.changedTouches.length === 1) {
+        var deltaSwipe = ev.changedTouches[0].clientX - startX;
+        if (Math.abs(deltaSwipe) > 55) {
+          showSlide(deltaSwipe < 0 ? (STATE.lbIdx + 1) : (STATE.lbIdx - 1));
+        }
+      }
+      pinchDist0 = 0;
+    };
+
+    showSlide(STATE.lbIdx);
+    lbBg.style.display = 'flex';
   }
   // Конец Глава 2, функция №04 из 06 в этой главе | Уникальный номер: 204C
 
   // Глава 2, функция №05 из 06 в этой главе | Уникальный номер: 205
-  function selectModalSize205(sizeObj) {
-    if (!sizeObj || !STATE.activeModel) return;
-    STATE.activeSizeObj = sizeObj;
+  async function shareModelLink205(model) {
+    if (!model) return;
     var d = I18N[STATE.lang] || I18N.ru;
+    var base = (STATE.fullscreenUrl || DEFAULT_FULL_URL).replace(/\/?$/, '/');
+    var shareUrl = base + 'zoom.html?mode=photo&sku=' + encodeURIComponent(model.parent_sku) + '&lang=' + encodeURIComponent(STATE.lang);
+    var titleTxt = (STATE.lang === 'ro' ? (model.name_ro || model.name_ru) : model.name_ru) || model.parent_sku;
+    var szList = (model.sizes || []).map(function(s) { return s.size; }).join(', ');
+    var fullText = titleTxt + ' — ' + model.price_lei + ' ' + STATE.currency + (szList ? (' (размеры: ' + szList + ')') : '');
 
-    var stockNote = (sizeObj.stock === 1)
-      ? ('🔥 ' + d.lastOne)
-      : (d.inStockLbl + ': ' + sizeObj.stock);
-    document.getElementById('ost-modal-sku').textContent = d.artLbl + STATE.activeModel.parent_sku +
-      ' | SKU: ' + sizeObj.sku + ' (' + stockNote + ')';
-
-    document.getElementById('ost-modal-price').innerHTML = safeStorage104('ESC', sizeObj.price_lei) + ' ' +
-      safeStorage104('ESC', STATE.currency) +
-      ((sizeObj.old_price_lei > sizeObj.price_lei)
-        ? (' <span class="ost-old-price">' + safeStorage104('ESC', sizeObj.old_price_lei) + ' ' + safeStorage104('ESC', STATE.currency) + '</span>')
-        : '');
-
-    var qtyInp = document.getElementById('ost-inp-qty');
-    var maxQ = Math.min(20, Math.max(1, sizeObj.stock || 1));
-    qtyInp.max = String(maxQ);
-    if ((parseInt(qtyInp.value || '1', 10) || 1) > maxQ) qtyInp.value = String(maxQ);
-
-    var chips = document.getElementById('ost-modal-sizes').querySelectorAll('button');
-    for (var i = 0; i < chips.length; i++) {
-      var isCur = chips[i].getAttribute('data-sku') === String(sizeObj.sku);
-      var isLast = chips[i].getAttribute('data-last1') === '1';
-      chips[i].className = 'ost-sz-chip' + (isLast ? ' last1' : '') + (isCur ? ' active' : '');
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: titleTxt, text: fullText, url: shareUrl });
+        return;
+      } catch (_ignoreAbort) {}
     }
-    renderDirectMessengerLinks206(null);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(fullText + '\n' + shareUrl);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = fullText + '\n' + shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      trackAndFlushEvents206('TOAST', d.copied);
+    } catch (_eCopy) {
+      window.prompt('Скопируйте ссылку:', shareUrl);
+    }
   }
   // Конец Глава 2, функция №05 из 06 в этой главе | Уникальный номер: 205C
 
   // Глава 2, функция №06 из 06 в этой главе | Уникальный номер: 206
-  function renderDirectMessengerLinks206(customLinksObj, optToastMsg) {
-    if (optToastMsg) {
-      var tst = document.getElementById('ost-toast');
-      tst.textContent = optToastMsg;
-      tst.style.display = 'block';
-      clearTimeout(renderDirectMessengerLinks206._tmr);
-      renderDirectMessengerLinks206._tmr = setTimeout(function() { tst.style.display = 'none'; }, 2800);
-      if (customLinksObj === 'TOAST_ONLY') return;
+  function trackAndFlushEvents206(op, payload) {
+    if (op === 'TOAST') {
+      var tEl = document.getElementById('ost-toast');
+      tEl.textContent = String(payload || '');
+      tEl.style.display = 'block';
+      clearTimeout(trackAndFlushEvents206._tTimer);
+      trackAndFlushEvents206._tTimer = setTimeout(function() { tEl.style.display = 'none'; }, 3200);
+      return;
     }
-    if (!STATE.activeModel || !STATE.activeSizeObj) return;
 
-    var box = document.getElementById('ost-direct-box');
-    var m = STATE.activeModel, sz = STATE.activeSizeObj;
-    var titleTxt = (STATE.lang === 'ro' && m.name_ro) ? m.name_ro : (m.name_ru || m.parent_sku);
-    var qty = Math.min(20, Math.max(1, parseInt(document.getElementById('ost-inp-qty').value || '1', 10) || 1));
-    var totalPrice = Math.round(sz.price_lei * qty * 100) / 100;
-    var msg = (STATE.lang === 'ro')
-      ? ('Bună ziua! Doresc să comand: ' + titleTxt + ' | Mărime: ' + sz.size + (qty > 1 ? (' × ' + qty) : '') + ' | ' + totalPrice + ' ' + STATE.currency + ' (Cod: ' + m.parent_sku + '). Este în stoc?')
-      : ('Здравствуйте! Хочу заказать: ' + titleTxt + ' | Размер: ' + sz.size + (qty > 1 ? (' × ' + qty + ' шт.') : '') + ' | ' + totalPrice + ' ' + STATE.currency + ' (Арт.: ' + m.parent_sku + '). Есть в наличии?');
+    if (op === 'TRACK' && payload && payload.type) {
+      if (STATE.isStaff) return;
+      var dKey = 'ost_dd_' + payload.type + '_' + (payload.sku || 'ALL');
+      var lastTs = Number(safeStorage104('GET', dKey) || '0');
+      var winMs = Math.max(1, Number(STATE.dedupMinutes) || 15) * 60000;
+      if (lastTs > 0 && (Date.now() - lastTs) < winMs) return;
+      safeStorage104('SET', dKey, String(Date.now()));
 
-    var ct = m.contact || {};
-    var phDigits = String(ct.phone || '+37368999666').replace(/\D/g, '') || '37368999666';
-    var rawTgUser = String(
-      (customLinksObj && customLinksObj.tg_user) ||
-      ct.tg_user ||
-      String(ct.telegram_url || '').replace(/^(?:https?:\/\/)?(?:www\.)?t\.me\//i, '').split(/[?#\/]/)[0] ||
-      'Emergencimd'
-    ).replace(/^@+/, '').trim();
-    var tgUser = /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(rawTgUser) ? rawTgUser : 'Emergencimd';
-    var sep = STATE.execUrl.indexOf('?') >= 0 ? '&' : '?';
+      STATE.evQueue.push({
+        type: payload.type,
+        sku: payload.sku || '',
+        src: payload.src || 'SITE',
+        sid: STATE.sid
+      });
+      if (!STATE.evTimer) {
+        STATE.evTimer = setTimeout(function() { trackAndFlushEvents206('FLUSH'); }, 3200);
+      }
+      return;
+    }
 
-    var vUrl = (customLinksObj && customLinksObj.viber)
-      ? customLinksObj.viber
-      : (STATE.execUrl + sep + 'action=viber_chat&phone=' + phDigits + '&text=' + encodeURIComponent(msg));
-    var wUrl = (customLinksObj && customLinksObj.whatsapp)
-      ? customLinksObj.whatsapp
-      : ('https://wa.me/' + phDigits + '?text=' + encodeURIComponent(msg));
-    var tUrl = (customLinksObj && customLinksObj.telegram)
-      ? customLinksObj.telegram
-      : ('https://t.me/' + tgUser + '?text=' + encodeURIComponent(msg));
-
-    var lblV = (STATE.lang === 'ro') ? '🟣 Scrie pe Viber' : (STATE.buttons.viber || '🟣 Написать в Viber');
-    var lblW = (STATE.lang === 'ro') ? '🟢 Scrie pe WhatsApp' : (STATE.buttons.whatsapp || '🟢 Написать в WhatsApp');
-    var lblT = (STATE.lang === 'ro') ? '✈️ Scrie pe Telegram' : (STATE.buttons.telegram || '✈️ Написать в Telegram');
-
-    box.innerHTML =
-      '<a class="ost-m-lnk ost-viber" target="_blank" rel="noopener noreferrer" href="' + safeStorage104('ESC', vUrl) + '">' + safeStorage104('ESC', lblV) + '</a>' +
-      '<a class="ost-m-lnk ost-wa" target="_blank" rel="noopener noreferrer" href="' + safeStorage104('ESC', wUrl) + '">' + safeStorage104('ESC', lblW) + '</a>' +
-      '<a class="ost-m-lnk ost-tg" target="_blank" rel="noopener noreferrer" href="' + safeStorage104('ESC', tUrl) + '">' + safeStorage104('ESC', lblT) + '</a>';
+    if (op === 'FLUSH') {
+      if (STATE.evTimer) { clearTimeout(STATE.evTimer); STATE.evTimer = null; }
+      if (!STATE.evQueue.length || STATE.isStaff) { STATE.evQueue = []; return; }
+      var batch = STATE.evQueue.slice();
+      STATE.evQueue = [];
+      var bodyStr = JSON.stringify({
+        action: 'track_events',
+        sid: STATE.sid,
+        staff: STATE.isStaff ? 1 : 0,
+        events: batch
+      });
+      try {
+        if (navigator.sendBeacon) {
+          var blob = new Blob([bodyStr], { type: 'text/plain;charset=utf-8' });
+          if (navigator.sendBeacon(STATE.execUrl, blob)) return;
+        }
+      } catch (_ignoreBeacon) {}
+      try {
+        fetch(STATE.execUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyStr,
+          keepalive: true,
+          credentials: 'omit'
+        }).catch(function() {});
+      } catch (_ignoreFetchEv) {}
+    }
   }
   // Конец Глава 2, функция №06 из 06 в этой главе | Уникальный номер: 206C
 
@@ -909,3 +1247,12 @@
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
